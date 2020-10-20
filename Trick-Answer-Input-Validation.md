@@ -1,0 +1,1 @@
+Remove leading and trailing spaces
