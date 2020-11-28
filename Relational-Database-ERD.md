@@ -1,3 +1,3 @@
 ![image](https://user-images.githubusercontent.com/53154237/100525619-363dbf00-3190-11eb-9933-47e6ea08a4c7.png)
 
-This is the entity relationship diagram describing how teachers are creating questions for their hosted games. The first table, "Games", represents the field
+This is the entity relationship diagram describing how teachers are creating questions for their hosted games. The table, "Games", represents the information being collected for when games are created and their data (name of game, description of game, etc.). The table, "Questions", represents the information collected for questions created. The table, "Games_questions", is the intermediary table that serves to establish the relationship between the "Games" table and the "Questions" table by referring to their primary key IDs.
