@@ -1,0 +1,1 @@
+This writing's purpose is to guide any developer interns onboarding RightOn's software development team! This guide contains a track of resources a developer can use in addition to working on RightOn's deliverables as well as specific references to set up their work. 
