@@ -2,14 +2,14 @@
 # **RightOn Environment Setup**
 <!-- Table of Contents -->
 ## **Table of Contents**
-- [**Setting Up Local Environment**](#--setting-up-local-environment--)
+- [**Setting Up Local Environment**](#setting-up-local-environment)
 
-- [**Cloning RightOn Projects on Github**](#--cloning-righton-projects-on-github--)
-- [**Running the RightOn Website Locally**](#--running-the-righton-website-locally--)
-- [**Pushing RightOn Website Changes Into Production**](#--pushing-righton-website-changes-into-production--)
-- [**Running the RightOn Web App Locally**](#--running-the-righton-web-app-locally--)
-- [**Setting up the React Native Environment for Mobile Apps**](#--setting-up-the-react-native-environment-for-mobile-apps--)
-- [**Running the RightOn Mobile App Locally**](#--running-the-righton-mobile-app-locally--)
+- [**Cloning RightOn Projects on Github**](#cloning-righton-projects-on-github)
+- [**Running the RightOn Website Locally**](#running-the-righton-website-locally)
+- [**Pushing RightOn Website Changes Into Production**](#pushing-righton-website-changes-into-production)
+- [**Running the RightOn Web App Locally**](#running-the-righton-web-app-locally)
+- [**Setting up the React Native Environment for Mobile Apps**](#setting-up-the-react-native-environment-for-mobile-apps)
+- [**Running the RightOn Mobile App Locally**](#running-the-righton-mobile-app-locally)
 
 * ## **Setting Up Local Environment**
     1. Review this [Intro to React](https://reactjs.org/tutorial/tutorial.html#setup-for-the-tutorial) as needed and follow "Setup Option 2"
