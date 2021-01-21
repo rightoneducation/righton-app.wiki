@@ -1,7 +1,5 @@
 ![image](https://user-images.githubusercontent.com/53154237/105418427-216b2e00-5c0b-11eb-965a-cbac472cae54.png)
 # **RightOn Environment Setup**
-![image](https://user-images.githubusercontent.com/53154237/105418518-4364b080-5c0b-11eb-8e51-367a4d8c56bb.png)
-![image](https://user-images.githubusercontent.com/53154237/105418551-51b2cc80-5c0b-11eb-87f2-8eefc8e77bd3.png)
 <!-- Table of Contents -->
 ## **Table of Contents**
 - [**Setting Up Local Environment**](#--setting-up-local-environment--)
