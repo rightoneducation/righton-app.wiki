@@ -29,6 +29,7 @@
     1. Navigate to a pre-existing directory or create a new one where you'd like to clone the project.
     2. Use your Github account to find RightOn's repository for the project you're looking for.
     3. Copy the HTTP/SSH key by clicking "Code" on the project repository.
+     ![image](https://user-images.githubusercontent.com/53154237/105418733-99d1ef00-5c0b-11eb-9ef5-a5f6d236465d.png)
     4. In the preferred directory on your machine, execute the following command:
 
         > git clone "https/ssh key"
@@ -49,6 +50,7 @@
         This should create a temporary **/build** directory in your local project.
     4. Navigate to your file manager where the website project is located on your computer.
     5. Visit the [RightOn AWS website](https://us-east-1.signin.aws.amazon.com/oauth?SignatureVersion=4&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAJMOATPLHVSJ563XQ&X-Amz-Date=2021-01-09T00%3A07%3A39.583Z&X-Amz-Signature=6f9e29f46c0096e80522953cdaf9e639ee9590edd8ecacd44c37228958c9e51a&X-Amz-SignedHeaders=host&client_id=arn%3Aaws%3Aiam%3A%3A015428540659%3Auser%2Fhomepage&code_challenge=dUypdaMJ0Z-bY0d6vLAumXt45G0-xa4ASpR4zX39fIs&code_challenge_method=SHA-256&redirect_uri=https%3A%2F%2Fconsole.aws.amazon.com%2Fconsole%2Fhome%3Fstate%3DhashArgs%2523%26isauthcode%3Dtrue&response_type=code&state=hashArgs%23) and log in with your account. Navigate to the AWS S3 Bucket Service.
+    ![image](https://user-images.githubusercontent.com/53154237/105418773-a6564780-5c0b-11eb-9150-f9ea8b23e48b.png)
     6. Search for the "www.rightoneducation.com" bucket
     7. Open it and click "Upload". Drag the contents inside the build folder into the upload section.
     8. Confirm your upload by doing a [hard refresh](https://fabricdigital.co.nz/blog/how-to-hard-refresh-your-browser-and-clear-cache) of the live website
