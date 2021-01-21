@@ -52,7 +52,9 @@
     5. Visit the [RightOn AWS website](https://us-east-1.signin.aws.amazon.com/oauth?SignatureVersion=4&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIAJMOATPLHVSJ563XQ&X-Amz-Date=2021-01-09T00%3A07%3A39.583Z&X-Amz-Signature=6f9e29f46c0096e80522953cdaf9e639ee9590edd8ecacd44c37228958c9e51a&X-Amz-SignedHeaders=host&client_id=arn%3Aaws%3Aiam%3A%3A015428540659%3Auser%2Fhomepage&code_challenge=dUypdaMJ0Z-bY0d6vLAumXt45G0-xa4ASpR4zX39fIs&code_challenge_method=SHA-256&redirect_uri=https%3A%2F%2Fconsole.aws.amazon.com%2Fconsole%2Fhome%3Fstate%3DhashArgs%2523%26isauthcode%3Dtrue&response_type=code&state=hashArgs%23) and log in with your account. Navigate to the AWS S3 Bucket Service.
     ![image](https://user-images.githubusercontent.com/53154237/105418773-a6564780-5c0b-11eb-9150-f9ea8b23e48b.png)
     6. Search for the "www.rightoneducation.com" bucket
+    ![image](https://user-images.githubusercontent.com/53154237/105418986-fdf4b300-5c0b-11eb-9b5c-18c036d22b5a.png)
     7. Open it and click "Upload". Drag the contents inside the build folder into the upload section.
+    ![image](https://user-images.githubusercontent.com/53154237/105419042-149b0a00-5c0c-11eb-87a7-68c5844f1fe7.png)
     8. Confirm your upload by doing a [hard refresh](https://fabricdigital.co.nz/blog/how-to-hard-refresh-your-browser-and-clear-cache) of the live website
     9. You've updated the live website!
 * ## **Running the RightOn Web App Locally**
@@ -60,6 +62,9 @@
     
     2. Keeping the file outside our public repo provides an added layer of security. For further details, check in with any dev lead.
     3. Navigate to the web/src directory and add the provided AWS exports file. Your directory should now look like this.
+    
+    ![image](https://user-images.githubusercontent.com/53154237/105419536-e10caf80-5c0c-11eb-91c8-fc75e07834b3.png)
+
     4. You can now run the RightOn Web App!
 * ## **Setting up the React Native Environment for Mobile Apps**
     1. Expo CLI
@@ -81,6 +86,8 @@
     2. You’ll need to get the AWS file to add it to the mobile app src directory. 
 
     3. Navigate to the src directory of the mobile app and add the aws-exports file. Your directory should look like this.
+       
+       ![image](https://user-images.githubusercontent.com/53154237/105419679-10232100-5c0d-11eb-951b-d303849b6451.png)
 
     4. If you are receiving errors about missing specific dependencies run the [React Native Doctor command](https://reactnative.dev/blog/2019/11/18/react-native-doctor) (After launching the Metro Bundler in your environment) and it should automatically fix such errors.
 
