@@ -58,14 +58,17 @@
     8. Confirm your upload by doing a [hard refresh](https://fabricdigital.co.nz/blog/how-to-hard-refresh-your-browser-and-clear-cache) of the live website
     9. You've updated the live website!
 * ## **Running the RightOn Web App Locally**
-    1. In order to run the web app locally, you’ll need to get the AWS exports file from the development team and add it to your src directory. The AWS exports file will give you access to our AWS API.
+    1. In order to run the web app locally, ask your dev team lead for the AWS export file and add it to your **src directory**. The AWS exports file will give you access to our AWS API. Without this file, you might encounter the following error:
+
+
+     > ![image](https://user-images.githubusercontent.com/53154237/106039463-2581ca80-60a7-11eb-89d8-14b74780af7d.png)
     
     2. Keeping the file outside our public repo provides an added layer of security. For further details, check in with any dev lead.
-    3. Navigate to the web/src directory and add the provided AWS exports file. Your directory should now look like this.
+    3. Navigate to the **web/src directory** and add the provided AWS exports file. Your directory should now look like this.
     
     ![image](https://user-images.githubusercontent.com/53154237/105419536-e10caf80-5c0c-11eb-91c8-fc75e07834b3.png)
 
-    4. You can now run the RightOn Web App!
+    4. You can now run the RightOn web app!
 * ## **Setting up the React Native Environment for Mobile Apps**
     1. Expo CLI
         1. This is the first mobile app environment you can set up for React Native.
