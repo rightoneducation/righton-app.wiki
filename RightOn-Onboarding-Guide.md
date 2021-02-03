@@ -71,27 +71,26 @@
     4. You can now run the RightOn web app!
 * ## **Setting up the React Native Environment for Mobile Apps**
     1. Expo CLI
-        1. This is the first mobile app environment you can set up for React Native.
-        2. Follow [Official React Native Setup](https://reactnative.dev/docs/environment-setup) to check along.
-        3. Install the [Expo App](https://apps.apple.com/us/app/expo-client/id982107779) on your mobile device.
-        4. You can now start your project on your computer and have your mobile device wirelessly launch the app!
-        5. Expo CLI is a quick and easy environment for beginner app developers to start learning React Native.
+        1. Expo CLI is a quick and easy environment for beginner app developers to start learning React Native.
+        2. This is the first mobile app environment you can set up for React Native.
+        3. Follow [Official React Native Setup](https://reactnative.dev/docs/environment-setup) to check along.
+        4. Install the [Expo App](https://apps.apple.com/us/app/expo-client/id982107779) on your mobile device.
+        5. You can now start your project on your computer and use your mobile device to launch the app on your computer.
+  
 
     2. React Native CLI
         1. This is the second mobile app environment you can set up for React Native. This is also the required environment to develop RightOn’s mobile app.
         2. Follow Official React Native Setup for your Development OS (Windows, Linux, Mac) and Mobile OS (Android, IOS).
-        3. For Android Studio, make sure your environmental variables have correct pathing for the Android emulator to be connected.
+        3. In the Android Studio, for the emulator to connect properly, make sure your environmental variables use the correct paths. This can be referenced with any Android Studio setup documentation or YouTube videos.
         4. You can now start your project using React Native CLI!
 
 * ## **Running the RightOn Mobile App Locally**
-    1. The same security principle stands with being able to run the mobile app successfully. 
+    1. As with the web app, you'll need to request the AWS exports file from one of the dev leads. For mobile app development, add it to your mobile app src directory. Both AWS exports files from the web-app and mobile app are different.
 
-    2. You’ll need to get the AWS file to add it to the mobile app src directory. 
-
-    3. Navigate to the src directory of the mobile app and add the aws-exports file. Your directory should look like this.
+    2. Navigate to the src directory of the mobile app and add the aws-exports file. Your directory should look like this.
        
        ![image](https://user-images.githubusercontent.com/53154237/105419679-10232100-5c0d-11eb-951b-d303849b6451.png)
 
-    4. If you are receiving errors about missing specific dependencies run the [React Native Doctor command](https://reactnative.dev/blog/2019/11/18/react-native-doctor) (After launching the Metro Bundler in your environment) and it should automatically fix such errors.
+    3. If you are receiving errors about missing specific dependencies run the [React Native Doctor command](https://reactnative.dev/blog/2019/11/18/react-native-doctor) (After launching the Metro Bundler in your environment) and it should automatically fix such errors.
 
-    5. If problems still persist, check with a dev lead. 
+    4. If problems still persist, check with a dev lead. 
