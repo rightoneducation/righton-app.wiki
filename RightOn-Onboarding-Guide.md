@@ -54,6 +54,7 @@
     6. Search for the "www.rightoneducation.com" bucket
     ![image](https://user-images.githubusercontent.com/53154237/105418986-fdf4b300-5c0b-11eb-9b5c-18c036d22b5a.png)
     7. Open it and click "Upload". Drag the contents inside the build folder into the upload section. (Make sure to upload the contents of the build folder, not the build folder itself.)
+<img width="682" alt="Screen Shot 2022-04-18 at 1 40 18 PM" src="https://user-images.githubusercontent.com/79948102/163849595-9025a33b-3e2a-499b-9dc7-f11d1103761e.png">
     ![image](https://user-images.githubusercontent.com/53154237/105419042-149b0a00-5c0c-11eb-87a7-68c5844f1fe7.png)
     8. Confirm your upload by doing a [hard refresh](https://fabricdigital.co.nz/blog/how-to-hard-refresh-your-browser-and-clear-cache) of the live website
     9. You've updated the live website!
