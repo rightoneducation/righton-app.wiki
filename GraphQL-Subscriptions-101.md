@@ -5,7 +5,8 @@ What are subscriptions?
 ### Resources
 * [Apollo docs for Subscriptions](https://www.apollographql.com/docs/react/data/subscriptions/) <br>
 * [GraphQL Subscriptions with React and Apollo Client](https://www.youtube.com/watch?v=Bf3k7zH0I6w) <br>
-* [Real-time data with AWS AppSync (GraphQL Subscription | Serverless Framework | AWS Amplify)](https://www.youtube.com/watch?v=-62uIxpInvg)
+* [Real-time data with AWS AppSync (GraphQL Subscription | Serverless Framework | AWS Amplify)](https://www.youtube.com/watch?v=-62uIxpInvg) <br>
+* [Subscribe to data using AWS Amplify GraphQL client](https://docs.amplify.aws/lib/graphqlapi/subscribe-data/q/platform/js/)
 
 ### Testing real-time data with AWS AppSync 
 
