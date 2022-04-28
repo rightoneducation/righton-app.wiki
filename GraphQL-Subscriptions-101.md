@@ -29,7 +29,7 @@ Guide to testing real-time data with AWS AppSync for RightOn Web App
 
 5. Select a game session field mutation to add with its required inputs using an existing sample game ID.
 * Sample Game ID to use 08d19de5-6a49-4153-b3fc-998d783116c5 <br> 
-* Copy paste this ID into the "id" input field which is highlighted purple.
+* Copy paste this ID into the "id*" input field in the purple text.
 
 ![Screen Shot 2022-04-28 at 11 28 47 AM](https://user-images.githubusercontent.com/70814349/165822223-8795ff15-416d-4ac0-8d27-e79d9e63c470.png)
 
