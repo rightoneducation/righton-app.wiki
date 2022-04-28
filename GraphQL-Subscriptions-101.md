@@ -10,7 +10,7 @@ What are subscriptions?
 
 ### Testing real-time data with AWS AppSync 
 
-Guide to testing real-time data with AWS AppSync for RightOn Web App
+Guide to testing real-time data with AWS AppSync for the RightOn Web App
 
 1. Log-in to RightOn AWS console and search for AppSync
 
