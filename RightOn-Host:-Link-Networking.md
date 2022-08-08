@@ -17,12 +17,13 @@
 
 1. `cd` into the `networking` folder
 2. run `npm install -g` (mac users might need to run `sudo npm install -g`)
-3. run `npm run build`
-4. then `npm link`
-5. `cd` out of the `networking` folder then `cd` into the `debug-panel` folder
-6. run `npm link @righton/networking`
-7. then `npm install`
-8. `npm start` :crossed_fingers:
+3. run `npm install`
+4. run `npm run build`
+5. then `npm link`
+6. `cd` out of the `networking` folder then `cd` into the `debug-panel` folder
+7. run `npm link @righton/networking`
+8. then `npm install`
+9. `npm start` :crossed_fingers:
 
 ** One thing to note is that it can take a few times of clicking the Create Game Session button for it to actually connect. Usually get an internal server error the first handful of times trying to connect to the Lambda, but it will go through. (Helpful to inspect and watch the console here)
 
