@@ -3,3 +3,14 @@ The above diagram outlines the proposed backend state names and additions as of 
 
 Available in PDF here:
 [StateFlow.pdf](https://github.com/rightoneducation/righton-app/files/9603906/StateFlow.pdf)
+
+Basic Mode 
+Game Session States for basic mode:
+* NOT_STARTED: Teacher has chosen a game to play (from central)
+* TEAMS_JOINING: Start Game page, students joining. (Basic mode “teams” can be 1 or more players. Advanced mode “teams” can play with 1 or more devices.)
+* CHOOSE_CORRECT_ANSWER: Phase 1 guessing correct answer
+* PHASE_1_RESULTS: Phase 1 results
+* CHOOSE_TRICKIEST_ANSWER: Phase 2 guessing most popular wrong answer
+* PHASE_2_RESULTS: Phase 2 results
+* FINAL_RESULTS: Leaderboard rankings
+* FINISHED: Game Finished
