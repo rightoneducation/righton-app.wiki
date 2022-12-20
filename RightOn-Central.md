@@ -7,8 +7,8 @@
 6. run `npm run build`
 7. then `npm link`
 8. `cd` out of the `networking` folder then `cd` into the `web` folder
-9. run `npm link @righton/networking` (if you are facing some dependency issues, run `npm link @righton/networking --legacy-peer-deps` due to npm or react being on different versions and installing dependencies in different ways)
-10. then `npm install` (if you are facing some dependency issues, run `npm install --legacy-peer-deps` due to npm or react being on different versions and installing dependencies in different ways)
+9. run `npm link @righton/networking` (if you are facing some dependency issues, run `npm link @righton/networking --legacy-peer-deps`)
+10. then `npm install` (if you are facing some dependency issues, run `npm install --legacy-peer-deps`)
 11. run `npm start` (this should bring up RightOn Central)
 
 Currently, there is an Amplify AuthError for some people which does not load any of the data from AWS (such as the array of games) however a fix is currently being worked on and will be added to the steps here once identified.
