@@ -1,4 +1,4 @@
-## Connect Central to Host 
+## Connect Networking to Central 
 1. Checkout the `dev` branch and run `git pull`
 2. In Networking `src` folder make sure there is an `aws-exports.js` file (if not check to see if one was sent out via slack)
 3. `cd` into the `networking` folder
