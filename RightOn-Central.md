@@ -19,7 +19,9 @@ Currently, there is an Amplify AuthError for some people which does not load any
 If you are facing an error like the one above, try using this GitHub Issue comment and thread to solve it: https://github.com/facebook/create-react-app/issues/11810#issuecomment-1004750642. Also adding this line into the `package.json` file may help to solve this if it is not already in there: `"resolutions": { "react-refresh": "^0.12.0" }`
 
 ### dependency issues
-If you are facing some dependency issues like the one above, try using this Slack comment and thread to solve it: https://stackoverflow.com/questions/66239691/what-does-npm-install-legacy-peer-deps-do-exactly-when-is-it-recommended-wh
+If you are facing some dependency issues like the one above, try using these Slack threads to solve it:
+- https://stackoverflow.com/questions/64573177/unable-to-resolve-dependency-tree-error-when-installing-npm-packages
+- https://stackoverflow.com/questions/66239691/what-does-npm-install-legacy-peer-deps-do-exactly-when-is-it-recommended-wh
 
 ### AuthError
 ![Screenshot 2022-12-20 at 1 49 07 PM](https://user-images.githubusercontent.com/90917774/208754558-f8f5e8a6-a8fe-4e9b-8293-ca794962f51b.png)
