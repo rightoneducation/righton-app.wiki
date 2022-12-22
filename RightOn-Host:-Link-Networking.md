@@ -7,8 +7,8 @@
 6. run `npm run build`
 7. then `npm link`
 8. `cd` out of the `networking` folder then `cd` into the `web` folder
-9. run `npm link @righton/networking` (if you are facing some dependency issues, try running npm link @righton/networking --legacy-peer-deps)
-10. then `npm install` (if you are facing some dependency issues, try running npm link @righton/networking --legacy-peer-deps)
+9. run `npm link @righton/networking` (if you are facing some dependency issues, try running `npm link @righton/networking --legacy-peer-deps`)
+10. then `npm install` (if you are facing some dependency issues, try running `npm link @righton/networking --legacy-peer-deps`)
 11. `npm start` update your URL to `http://localhost:3000/host/123` to launch the Start Game page. Open up your inspector to see a created game session object logged in the console. This page should load with a game code in the header that matches the game code in the game session object logged in the console.
 
 ** Note: it can take a few times refreshing the page for it to actually connect and hit the API endpoint. Usually get an internal server error the first handful of times trying to connect to the Lambda, but it will go through. 
