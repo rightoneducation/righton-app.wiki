@@ -1,9 +1,7 @@
-This page describes the architecture of the `play` app and the various components that exist within it. 
-
-Generally, `play` can be broken into two connected branches:
+This page describes the architecture of the `play` app and the various components that exist within it. Generally, `play` can be broken down into three important subcomponents:
 
 ### **Pregame:**
-The `Pregame` branch and the `GameInProgress` branch. In the `Pregame`, the app is driven by user input, as they enter in a game code, input their name and select an avatar and update the backend with that information. 
+In the `Pregame`, the app is driven by user input, as they enter in a game code, input their name and select an avatar and update the backend with that information. 
 
 ### **GameInProgress:**
 Once the app has received the required information from the user, the `GameInProgress` branch is switched to. This side of the app is controlled via the backend subscription and is updated by the teacher on the `host` app. This carries the user through the various stages of the game and into the leaderboard. When a game is ended, the `play` drops back to the original `SplashScreen` and the app is back in the `Pregame` phase. 
