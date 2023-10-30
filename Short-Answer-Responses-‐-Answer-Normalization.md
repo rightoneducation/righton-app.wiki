@@ -100,7 +100,7 @@ export const handleNormalizeAnswers = (currentContents: any) => { // eslint-disa
 };
 ```
 
-The main organizing princple here is that we sort answers primarily by answer type (number, expression, or string) and then by the content of the answer. Answers are compared on answer types first (to save on needlessly comparing things) and they are compared by types that are the easiest/most accurate comparison first, in the following order:
+The main organizing principle here is that we sort answers primarily by answer type (number, expression, or string) and then by the content of the answer. Answers are compared on answer types first (to save on needlessly comparing things) and they are compared by types that are the easiest/most accurate comparison first, in the following order:
 
 1. Exclusively numeric answers
 Given that we're a math app, it's reasonable to assume that there will be a lot of numeric-based answers. Additionally, this is one of the easier comparisons to make because we can just use the inbuilt javascript comparisons to determine equality. This will catch negative numbers, trailing zeros, precisions etc. We use `isNumeric()` to detect that an answer is exclusively a number.
