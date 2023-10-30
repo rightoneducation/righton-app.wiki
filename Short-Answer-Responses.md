@@ -1,6 +1,7 @@
 # Feature Description:
 
 Short Answer Responses are a new feature that spans `play`, `host` and `networking` and allows for students to enter short answers into a text box instead of selecting from a set of multiple choice options. Below is an excerpt from the Figma files show the desired input condition on `play`:
+
 <img width="561" alt="Screenshot 2023-10-30 at 1 22 55 PM" src="https://github.com/rightoneducation/righton-app/assets/79417944/1d782b0f-5815-4df8-905b-1a79a9f48daf">
 
 # Requirements:
