@@ -35,10 +35,10 @@ export interface ITeamAnswerContent {
 }
 ```
 
-The ITeamAnswerContent object stores the delta for easy writing to the quill object. It stores the rawAnswer to preserve the actual input of the student with mild cleanup (removal of linebreaks etc) for use on `host`. `normAnswer` stores an array of normalized subobject, each representing a section of the answer that may be the correct answer. This is the array that will be compared to the correct answer and to other answers.
+The ITeamAnswerContent object stores the delta for easy writing to the quill object. It stores the rawAnswer to preserve the actual input of the student with mild cleanup (removal of linebreaks etc) for use on `host`. `normAnswer` stores an array of normalized subobject, each representing a section of the answer that may be the correct answer. This is the array that will be compared to the correct answer and to other answers. This object is created via `CreateTeamAnswer`
 
 * Host receives student answers:
-As students submit answers, `host` parses each of these answers, comparing their `INormAnswer` arrays to the correct answer and previously submitted answers. It does this via `buildShortAnswerResponses()`. As this comparison is happening, `host` is then writing a `IResponse` object to the `Question` on the backend (none of the apps subscribes to this, so it doesn't trigger any other actions). This prevents a cascading of subscriptions and allows us to save all answer data to be easily retrieved via the question (either for analytics or later on in host). The shape of the `IResponse` is here:
+As students submit answers, `host` parses each of these answers, comparing their `INormAnswer` arrays to the correct answer and previously submitted answers. It does this via `buildShortAnswerResponses()` that is called via the subscription to `CreateTeamAnswer`. As this comparison is happening, `host` is then writing a `IResponse` object to the `Question` on the backend (none of the apps subscribes to this, so it doesn't trigger any other actions). This prevents a cascading of subscriptions and allows us to save all answer data to be easily retrieved via the question (either for analytics or later on in host). The shape of the `IResponse` is here:
 
 ```
 export interface IResponse {
@@ -59,8 +59,13 @@ export interface IResponseTeam {
 
 `IResponse` contains all normalized answers, the teams that have selected them, the number of times they've been selected. As players answer the question, this object is updated on the backend immediately so that student's answers aren't lost in the event that `host` crashes. The `IResponse` object is read on refresh for `host`. 
 
+The below diagram summarizes this flow:
+![dataflow](https://github.com/rightoneducation/righton-app/assets/79417944/0cec8cb8-7255-4e25-9a43-e6450f64384c)
 
-
+Processing of the data in this way allows for:
+1. Distribute the normalization calculations so that each app only handles one answer (instead of sending it all to host). 
+2. Centralize all comparisons with one data object (so that host can continually compare new answers to already vetted answers). 
+3. Locate shortAnswerResponses separate from choices and teamanswers so that they don't conflict as new answers come and and so that it can be used later in the app or during analytics.
 
 
 
