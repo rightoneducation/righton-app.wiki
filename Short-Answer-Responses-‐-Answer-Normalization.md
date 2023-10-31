@@ -1,4 +1,4 @@
-Per the [Overview](https://github.com/rightoneducation/righton-app/wiki/Short-Answer-Responses-%E2%80%90-Overview), Short Answer Responses are processed in two phase: normalization and checks for equality. This article describes the process of normalization in detail. For information on equality checks, please see [Short Answer Response ‐ Equality Checks](https://github.com/rightoneducation/righton-app/wiki/Short-Answer-Response-%E2%80%90-Equality-Checks). 
+Per the [Overview](https://github.com/rightoneducation/righton-app/wiki/Short-Answer-Responses-%E2%80%90-Overview), Short Answer Responses are processed in two phases: normalization and checks for equality. This article describes the process of normalization in detail. For information on equality checks, please see [Short Answer Response ‐ Equality Checks](https://github.com/rightoneducation/righton-app/wiki/Short-Answer-Response-%E2%80%90-Equality-Checks). 
 
 The main guiding principle behind how normalization works in `play` is that it is more of a disruption for students to miss out on points than it is for them to be awarded them by mistake. That is, our normalization algorithm is focused more on allowing us to find the correct answer in the student's input than it is on filtering out wrong answers. 
 
@@ -102,16 +102,16 @@ export const handleNormalizeAnswers = (currentContents: any) => { // eslint-disa
 
 The main organizing principle here is that we sort answers primarily by answer type (number, expression, or string) and then by the content of the answer. Answers are compared on answer types first (to save on needlessly comparing things) and they are compared by types that are the easiest/most accurate comparison first, in the following order:
 
-1. Exclusively numeric answers
+1. Exclusively numeric answers:
 Given that we're a math app, it's reasonable to assume that there will be a lot of numeric-based answers. Additionally, this is one of the easier comparisons to make because we can just use the inbuilt javascript comparisons to determine equality. This will catch negative numbers, trailing zeros, precisions etc. We use `isNumeric()` to detect that an answer is exclusively a number.
 
-2. Expressions
+2. Expressions:
 Quill stores expressions separately from the other content (as they are input separately), so we know with 100% certainty when an answer is an expression. If this is the case, we do some simple cleanup (remove line breaks) and write the formula to the object. 
 
-3. String
+3. Strings:
 Given the above, a string could be an answer with either words or numbers in it (#1 catches only numbers). Therefore, we first remove special characters and use RegEx to find an numbers in the string. We extract those numbers and then remove them from the original string so that they are not double calculated. 
 
-Secondly, we could have a student enter an answer like "eighty one", intending 81. We are using `nlp` from the `compromise` library to scan the string for these kinds of answers. This isn't perfect but it is kind of a bonus to catch anything at that point. 
+Secondly, we could have a student enter an answer like "eighty one", intending 81. While this scenario is likely uncommon (i.e., typing "81" may be more natural and quicker than the written-out equivalent), we are able to use `nlp` from the `compromise` library to scan the string for these kinds of answers. This isn't perfect, but it is kind of a bonus to catch anything at that point. 
 
 Finally, with the numbers and written numbers extracted, we assume that the rest of the answer is just written words. We take those words, lower case them, and write them to the answer object. 
 
