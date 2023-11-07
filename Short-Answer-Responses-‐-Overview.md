@@ -1,3 +1,5 @@
+**Updated: 2023-11-07**
+
 # Feature Description:
 
 Short Answer Responses are a new feature that spans `play`, `host` and `networking` and enables students to enter short-answer responses into a text box instead of selecting from a predefined set of multiple-choice options. Below is an excerpt from the Figma files showing the desired input condition on `play`:
