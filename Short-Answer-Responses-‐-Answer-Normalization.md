@@ -1,3 +1,5 @@
+**Updated: 2023-11-07**
+
 Per the [Overview](https://github.com/rightoneducation/righton-app/wiki/Short-Answer-Responses-%E2%80%90-Overview), Short Answer Responses are processed in two phases: normalization and checks for equality. This article describes the process of normalization in detail. For information on equality checks, please see [Short Answer Response ‐ Equality Checks](https://github.com/rightoneducation/righton-app/wiki/Short-Answer-Response-%E2%80%90-Equality-Checks). 
 
 The main guiding principle behind how normalization works in `play` is that it is more of a disruption for students to miss out on points than it is for them to be awarded them by mistake. That is, our normalization algorithm is focused more on allowing us to find the correct answer in the student's input than it is on filtering out wrong answers. 
