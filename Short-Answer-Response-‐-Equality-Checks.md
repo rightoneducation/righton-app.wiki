@@ -10,8 +10,8 @@ From `src/lib/HelperFunctions.jsx` in `host`:
 export const determineAnswerType = (answer) => {
   // check if answer is numeric
   if (
-    typeof(answer) === 'number' || 
-    typeof(answer) === "string" && 
+    (typeof(answer) === 'number' || 
+    typeof(answer) === "string") && 
     answer.trim() !== ''
     && !isNaN(answer)
   ) 
@@ -29,76 +29,81 @@ export const determineAnswerType = (answer) => {
   }
 };
 
-export const checkEqualityWithPrevAnswer = (normValue, prevAnswerValue, prevAnswerType) => {
-  switch (prevAnswerType){
-    case AnswerType.STRING: // string
-    default: 
-      return normValue.includes(prevAnswerValue);
-    case AnswerType.EXPRESSION: // expression
-      try { 
-        return evaluate(normValue) === evaluate(prevAnswerValue);
-      } catch {
-        return false;
+export const checkExpressionEquality = (normAnswer,  prevAnswer) => {
+  let isSymbolicallyEqual = false;
+  for (let normItem of normAnswer) {
+    for (let prevItem of prevAnswer) {
+      try {
+        if (symbolicEqual(normItem, prevItem) || normItem.toString() === prevItem.toString()) {
+          isSymbolicallyEqual = true;
+          break; // Break out of the inner loop
+        }
+      } catch (e) {
+        console.error(e);
       }
-    case AnswerType.NUMBER: // number
-      return normValue === Number(prevAnswerValue);
+    }
+    if (isSymbolicallyEqual) {
+      break; // Break out of the outer loop if a match has been found
+    }
   }
-};
-
-export const checkEqualityWithOtherAnswers = (rawAnswer, normValue, normType, prevAnswer) => {
-  // loop through each of the normalized answers in each of the previous answers
-  console.log(normValue, normType, prevAnswer);
-  for (let i = 0; i < prevAnswer.normAnswer.length; i++) {
-      if (normType === prevAnswer.normAnswer[i].type && checkEqualityWithPrevAnswer(normValue, prevAnswer.normAnswer[i].value, prevAnswer.normAnswer[i].type)) {
-        return true;
-      }
-      // last ditch check on expressions in case there is a basic match that the type check in the previous conditional misses
-      if ((normType === AnswerType.EXPRESSION || prevAnswer.normAnswer[i].type === AnswerType.EXPRESSION) 
-        && (normValue.toString() === prevAnswer.normAnswer[i].value.toString())) {
-          return true;
-      }
-      // last ditch raw answer checks (5% === 5% enter as an expression, for instance)
-      if (rawAnswer === prevAnswer.value) {
-        return true;
-      }
-  };
-  return false;
+  return isSymbolicallyEqual;
 }
 
-export const buildShortAnswerResponses = (prevShortAnswer, choices, newAnswer, newAnswerTeamName, teamId) => {
-  if (prevShortAnswer.length === 0) {
-    const correctAnswer = choices.find(choice => choice.isAnswer).text;
-    const correctAnswerType = determineAnswerType(correctAnswer);
+export const checkEqualityWithOtherAnswers = (rawAnswer, normAnswerType, normAnswer,  prevAnswer, correctAnswerRegex) => {
+  // convert to set to optimize the equality check between two arrays
+  // this prevents having to use two nested for/foreach loops etc
+  const prevAnswerSet = new Set(prevAnswer);
+  // expression equality requires a bit more work, as we have to use mathjs to check for symbolic equality
+  if (Number(normAnswerType) === AnswerType.EXPRESSION) {
+    return checkExpressionEquality(normAnswer, prevAnswerSet);
+  }
+  return ( normAnswer.some(item => prevAnswerSet.has(item)) 
+    || (Number(normAnswerType) === AnswerType.STRING && correctAnswerRegex.test(normAnswer))
+    || (rawAnswer === prevAnswer.value) 
+  );
+}
 
+
+export const buildShortAnswerResponses = (prevShortAnswer, choices, newAnswer, newAnswerTeamName, teamId) => {
+  let correctAnswer = choices.find(choice => choice.isAnswer).text;
+  const correctAnswerRegEx = new RegExp(`\\b${correctAnswer.toLowerCase()}\\b`, 'g');
+  if (prevShortAnswer.length === 0) {
+    const correctAnswerType = determineAnswerType(correctAnswer);
+    if (correctAnswerType === AnswerType.NUMBER) {
+      correctAnswer = Number(correctAnswer);
+    } else {
+      correctAnswer = correctAnswer.toLowerCase();
+    }
+   
     prevShortAnswer.push({
       value: correctAnswer,
       isCorrect: true,
       isSelectedMistake: false,
-      normAnswer: [{
-        value: correctAnswer,
-        type: correctAnswerType,
-      }],
+      normAnswer: {
+        [correctAnswerType]: [correctAnswer]
+      },
       count: 0,
       teams: [],
     });
   }
   const rawAnswer = newAnswer.answerContent.rawAnswer;
   let isExistingAnswer = false;
-  outerloop:
-  // for each normalized answer in the newly submitted answer
-  for (let i = 0; i < newAnswer.answerContent.normAnswer.length; i++) {
-    const answer = newAnswer.answerContent.normAnswer[i];
-    // for each answer in the previous short answer array 
-    for (let y = 0; y < prevShortAnswer.length; y++) {
-      if (checkEqualityWithOtherAnswers(rawAnswer, answer.value, answer.type, prevShortAnswer[y])) {
-        isExistingAnswer = true;
-        prevShortAnswer[y].count += 1;
-        prevShortAnswer[y].teams.push({name: newAnswerTeamName, id: teamId, confidence: newAnswer.confidenceLevel});
-        break outerloop;
-      }
-    };
-  };
-      
+
+  // for each answer type in the newly submitted answer
+  Object.entries(newAnswer.answerContent.normAnswer).forEach(([key, value])=>{
+      // for each answer in the previous short answer array 
+      prevShortAnswer.forEach((prevAnswer) => {
+        // check equality based on the type of answer
+        if (isExistingAnswer === false 
+          && prevAnswer.normAnswer[key] 
+          && checkEqualityWithOtherAnswers(rawAnswer, key, value, prevAnswer.normAnswer[key], correctAnswerRegEx)) {
+          isExistingAnswer = true;
+          prevAnswer.count += 1;
+          prevAnswer.teams.push({name: newAnswerTeamName, id: teamId, confidence: newAnswer.confidenceLevel});
+        }
+    });
+  });
+
   if (!isExistingAnswer){
     prevShortAnswer.push({
       value: rawAnswer,
