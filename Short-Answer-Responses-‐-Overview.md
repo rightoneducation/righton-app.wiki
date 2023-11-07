@@ -7,6 +7,9 @@ Short Answer Responses are a new feature that spans `play`, `host` and `networki
 # Requirements:
 While the input itself is straightforward, the implications of this feature are many. To successfully integrate this feature, we need to process the incoming data from the student in two ways. Firstly, we need to normalize the data so that all student information has the same shape. Secondly, we need to evaluate equivalence between each student answer and the correct answer: this allows us to assign points for correct answers as well as group similar incorrect answers for features like Real-Time Responses and Featured Mistakes. These two parts make up the flow of the data from the input to `host`. The following subsections will first outline this broad flow of data and then break down both normalization and equivalence checks in further detail. 
 
+For more detailed information on how specific equivalence should be handled, see the below document:
+[RightOn PWA1.1 - Short Answer Responses - Answer Handling Coordination](https://docs.google.com/document/d/1Zu405H2wDkLOMgLUQQTFTikFDPl6wL_HE5y6_alxOBw/edit)
+
 ## Overall Data Flow:
 The data flow for the Short Answer Responses is as follows:
 
@@ -19,8 +22,9 @@ Data is normalized using `handleNormalizeAnswers()` (more info on this in Normal
 
 ```
 export interface INormAnswer {
-  value: string | number;
-  type: AnswerType;
+    [AnswerType.NUMBER]: number[];
+    [AnswerType.STRING]: string[];
+    [AnswerType.EXPRESSION]: string[];
 }
 
 export interface ITeamAnswerContent {
