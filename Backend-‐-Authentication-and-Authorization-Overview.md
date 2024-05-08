@@ -19,6 +19,19 @@ Authentication is provided via IAM and Cognito User Pools, depending on the type
 4. Students - Students are given the same limited access to `GameSession` objects that Unauthenticated teachers have. Currently, this is done via the same IAM role but will ultimately need to be transitioned to a User Pool when we begin to integrate student accounts. 
 
 
+# AuthAPIClient
+The `AuthAPIClient` provides configuration and functionality for auth process throughout the App. This is initialized along with the other `APIClients` via the custom hook `useApiClients` to `await` the creation of the `AuthAPIClient` and then pass it down to the remaining `APIClients`. This is done via `APIClients.create`. 
+
+`AuthAPIClient` contains the following functions that can be used via `apiClients.auth.<FUNCTION>`:
+- `configAmplify` - initializes Auth settings and general AWS setup. Sets tokens to be stored in cookies instead of localStorage for signed in users (so they can be carried from `central` to `host` when a signed in teacher begins a new Game Session)
+- `authEvents`/`authListener` - used to detected changes to `auth` (user signing in) to be able to pass to components for UI changes. This is done via `Hub`
+- `awsSignUp` - sign up new user
+- `awsConfirmSignUp` - confirm new user
+- `awsSignIn` - sign in user manually
+- `awsSignInFederated` - sign in for Federated User (Google OAuth2)
+- `awsSignOut` - sign out user
+- `verifyAuth` - verify signed in user
+
 # Setup Guide
 Before getting into the steps required to set up the Auth, we can note a few things:
 
@@ -40,7 +53,8 @@ The remainder of this document outlines how to set up these authentication and a
 * To begin, we run `amplify add auth` and follow this guide to set up auth with both user pools and IAM. At this point, we can also configure our Google OAuth settings. This is all done following this article: [Amplify Docs - React - Add social provider sign-in](https://docs.amplify.aws/gen1/react/build-a-backend/auth/add-social-provider/)
 * We also need to configure our AppSynch API to grant access to these types of authentication. To do this, we run `amplify api update` and select `Authorization` configuration. We then set `IAM` as our default (as most users will be unauth initially) and then set `User Pools` as a secondary (so that signed in users can access the API as well).
 * We authenticate via the `unAuth` role on an app-by-app basis via the `AuthAPIClient` in the `networking` layer. To do this, we use a custom Hook via `  const { apiClients, loading } = useAPIClients(Environment.Developing);` in the respective `App.tsx` file. This will automatically provide `unAuth` authentication via `IAM` during initialization. 
-* `AuthAPIClient` provides all necessary `auth` related functions (including both user and Google OAuth User Pool Sign In) and also includes an auth event listener via AWS `Hub` to respond to `User Pool` sign in. 
+* `AuthAPIClient` provides all necessary `auth` related functions (including both user and Google OAuth User Pool Sign In) and also includes an auth event listener via AWS `Hub` to respond to `User Pool` sign in.
+* One final point about `AuthAPIClient`: a signed in teacher will be necessarily passing their credentials across from `central` to `host`. To accomplish this, we can't use the `localStorage` store for credential data that Amplify uses for default. If we store the data in cookies, however, it will persist between the two apps. Therefore, when we do: `cognitoUserPoolsTokenProvider.setKeyValueStorage(new CookieStorage());` in the `configAmplify` function to ensure this is possible.
 
 At this point, we have set up authorization via IAM and User Pool and configured our apps via the `AuthAPIClient` to provide the proper credentials on startup and during gameplay. We now need to consider Authorization.
 
