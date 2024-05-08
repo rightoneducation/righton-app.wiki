@@ -20,7 +20,7 @@ Authentication is provided via IAM and Cognito User Pools, depending on the type
 
 
 # AuthAPIClient
-The `AuthAPIClient` provides configuration and functionality for auth process throughout the App. This is initialized along with the other `APIClients` via the custom hook `useApiClients` to `await` the creation of the `AuthAPIClient` and then pass it down to the remaining `APIClients`. This is done via `APIClients.create`. 
+Previously, all of our authentication was handled via an APIKEY. We then made use of authorization functions from `aws-amplify` directly in each of the clients. We have rewritten our handling of these functions so that they are centralized in a single `APIClient` called `AuthAPIClient`. The `AuthAPIClient` provides configuration and functionality for auth process throughout the App. This is initialized along with the other `APIClients` via the custom hook `useApiClients` to `await` the creation of the `AuthAPIClient` and then pass it down to the remaining `APIClients`. This is done via `APIClients.create`. 
 
 `AuthAPIClient` contains the following functions that can be used via `apiClients.auth.<FUNCTION>`:
 - `configAmplify` - initializes Auth settings and general AWS setup. Sets tokens to be stored in cookies instead of localStorage for signed in users (so they can be carried from `central` to `host` when a signed in teacher begins a new Game Session)
@@ -32,7 +32,7 @@ The `AuthAPIClient` provides configuration and functionality for auth process th
 - `awsSignOut` - sign out user
 - `verifyAuth` - verify signed in user
 
-# Setup Guide
+# Auth Setup Guide
 Before getting into the steps required to set up the Auth, we can note a few things:
 
 > 1. We want to provide different access to resources for users that have signed in and for users that have not signed in.
