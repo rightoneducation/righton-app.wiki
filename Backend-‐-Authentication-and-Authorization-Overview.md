@@ -32,6 +32,8 @@ Previously, all of our authentication was handled via an APIKEY. We then made us
 - `awsSignOut` - sign out user
 - `verifyAuth` - verify signed in user
 
+However, before we are able to use these functions, we need to deploy and configure the respective AWS services. The next section goes step-by-step through that process.
+
 # Auth Setup Guide
 Before getting into the steps required to set up the Auth, we can note a few things:
 
