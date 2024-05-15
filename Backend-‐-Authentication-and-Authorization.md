@@ -66,7 +66,7 @@ At this point, we have set up authorization via IAM and User Pool and configured
 * As was mentioned in the [Overview document](https://github.com/rightoneducation/righton-app/wiki/Backend-%E2%80%90-Authentication-and-Authorization-Overview), we will use the `@auth` directive to establish the different authorization patterns on a field-by-field basis. Again, these are:
 
 `GameTemplates/QuestionTemplates`:
-```
+```graphql
 @auth(
   rules: [
     { allow: public, operations: [read], provider: iam  },
@@ -76,7 +76,7 @@ At this point, we have set up authorization via IAM and User Pool and configured
 ```
 
 `GameSession` etc:
-```
+```graphql
 @auth(
   rules: [
     { allow: public, operations: [read, create, update], provider: iam  },
@@ -87,7 +87,7 @@ At this point, we have set up authorization via IAM and User Pool and configured
 
 In addition, any custom defined mutations, queries and subscriptions also need the `@auth` directive, but operations are not specified per Amplify docs. This looks like:
 
-```
+```graphql
 type Mutation {
   createGameSessionFromTemplate(input: CreateGameSessionFromTemplateInput!): String 
   @function(name: "createGame-${env}") 
@@ -100,7 +100,7 @@ type Mutation {
 }
 ```
 
-```
+```graphql
 type Subscription {
   onGameSessionUpdatedById(id: ID!): GameSession
     @aws_subscribe(mutations: ["updateGameSession"])
@@ -140,7 +140,7 @@ type Subscription {
 * Additionally, our Lambda function for `createGame` also needs to be configured to be granted access to our API resources. We do this by running `amplify function update` and selecting `resources`. We can then select the API and then select `Mutations` and `Queries` as the Lambda function needs both to operate.
 * This will ensure that an Execution Role is provided to the Lambda function (based on IAM) that wil provide authorization during compute. However, I've found we need to explicitly tell Amplify about this role. We do this by creating `amplify/backend/function/<FUNCTION_NAME>/custom-resources.json` and populating it with:
 
-```
+```json
 {
   "adminRoleNames": [
      "<ExecuationRoleName>-${env}"
@@ -152,7 +152,7 @@ This is buried in the amplify docs here: [Customize authorization rules ](https:
 
 *Finally, if we run into authorization issues (we start seeing 'Unauthorized' errors in the console), we can verify that the proper auth settings are set in our resolves. This seems like an Amplify issue (see [Update(Mutation) returns Unauthorized even though IAM AuthPolicy is specified #9502](https://github.com/aws-amplify/amplify-cli/issues/9502)) but we just need to ensure that the Resolver provides something like this:
 
-```
+```vtl
 #if( $util.authType() == "IAM Authorization" )
   #if( !$isAuthorized )
     #if( $ctx.identity.userArn == $ctx.stash.unauthRole )
