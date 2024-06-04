@@ -169,3 +169,77 @@ This is buried in the amplify docs here: [Customize authorization rules ](https:
 In the respective `amplify/backend/api/<APINAME>/Resolves/<RESOLVERNAME>.auth.1.req.vtl`
 
 Following the above steps, should provide authorization and authentication to both signed-in and general users, as well as any Lambda functions, throughout our apps.
+
+##Public/Private:##
+
+Details:
+
+unauthenticated user is provided via IAM role, automatically assigned via amplify. This is the standard way of handling unauth via amplify
+authenticated is provided via User Pools
+authorization is handled via @auth directive on the type. This involves selecting the allowed operations and the provider (IAM, User Pools etc)
+the @auth directive does not allow for conditional forms of authorization based on field content (ie having a PublicPrivate field)
+the @auth does provide provider: owner specifically to allow only individuals who created the field to access it. This is perfect for us. It is only available with User Pools.
+Goal:
+
+Unauth Users - Users can fetch all public games and no private games
+Auth users - Users can fetch all public games and private games where their user name matches the owner field
+Possible Approaches:
+
+Control authorization via unauth IAM policy: not possible. While IAM roles have an optional Condition element in their policy statement, this is checking against the request context, not in the retrieved DynamoDB table itself.
+
+Automatically add unauth user to a User Group: while this is possible with our Federated SignIns (AWS automatically creates a Lambda function to synch up the permissions of 3rd party Federated users with manually signed in users), I don't think this is possible with unauthenticated users. We don't have the ability to automatically generated the Lambda function required. Also, because unauth'd users will represent the majority of are users (everyone, even those who haven't signed in yet) I don't want to set up an auth procedure that involves running a lambda function every time someone hits the main page of our website.
+
+Handle the auth on the client side: This could look something like:
+
+try {
+    const user = await Auth.getCurrentUser();
+    const result = await API.graphql(graphqlOperation(listGameTemplates, {
+      filter: {
+        owner: {
+          eq: user.username
+        },
+        publicPrivate: {
+          eq: 'PRIVATE'
+        }
+      }
+    }));
+    return result.data.listGameTemplates.items;
+  } catch (error) {
+    console.error('Error fetching private game templates:', error);
+  }
+This contradicts our original security principles (by exposing sensitive data to the client side and not positioning our auth as close to the request as possible). Therefore, I don't think this is an acceptable solution.
+
+Separate tables: instead of trying to handle the fine-grained access controls via the role itself, if we separate the PUBLIC/PRIVATE data into separate DynamoDB tables we can easily control access via @auth directives.
+Central to this is using the owner auth to only allow for fields matching the user name. This looks like:
+
+type PublicGameTemplate @model
+@auth(
+  rules: [
+    { allow: owner, provider: userPools }
+    { allow: private, operations: [read], provider: userPools },
+    { allow: public, operations: [read], provider: iam  },
+  ]
+)
+
+type PrivateGameTemplate @model
+@auth(
+  rules: [
+    { allow: owner, provider: userPools }
+  ]
+)
+Note: the allow: owner is not available for IAM
+
+Pros:
+
+Integrates into our existing authorization strategy as it just extends our @auth use with something more granular
+Provides single source of truth for all our auth policies in a single document (graphql.schema). We don't have competing authorization rules set somewhere in a policy on the console or anything.
+Doesn't sidestep anything provided automatically via amplify. We can still autogenerate everything we need via amplify push and we don't need to get into the console.
+Cons:
+
+Increased number of DynamoDB tables. I don't see this as a big issue as DynamoDB tables are priced on-demand so I anticipate any pricing changes based on this shift to be negligible.
+Increased fetching complexity. This is the one area I see a drawback to and it is only in circumstances where we have to fetch both Public and Private games/questions simulataneously. If we have to do this, it will be very complicated to then have to sort them or filter them by any metric. This is because we are using the filtering and sorting via the graphql queries directly, so we'd need some kind of custom lambda function to handle this. I wouldn't want to run this on a commonly visited page then.
+Initial verdict:
+I think two tables makes the most sense and we can work with Design to limit circumstances where users are fetching both public and private games together.
+
+
+After discussing this with the team, we have decided to move forward with separate tables (Option 3)
