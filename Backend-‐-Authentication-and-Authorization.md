@@ -170,7 +170,7 @@ In the respective `amplify/backend/api/<APINAME>/Resolves/<RESOLVERNAME>.auth.1.
 
 Following the above steps, should provide authorization and authentication to both signed-in and general users, as well as any Lambda functions, throughout our apps.
 
-##Public/Private:##
+## Public/Private: ##
 
 Details:
 
@@ -191,6 +191,7 @@ Automatically add unauth user to a User Group: while this is possible with our F
 
 Handle the auth on the client side: This could look something like:
 
+```ts
 try {
     const user = await Auth.getCurrentUser();
     const result = await API.graphql(graphqlOperation(listGameTemplates, {
@@ -207,11 +208,14 @@ try {
   } catch (error) {
     console.error('Error fetching private game templates:', error);
   }
+```
+
 This contradicts our original security principles (by exposing sensitive data to the client side and not positioning our auth as close to the request as possible). Therefore, I don't think this is an acceptable solution.
 
 Separate tables: instead of trying to handle the fine-grained access controls via the role itself, if we separate the PUBLIC/PRIVATE data into separate DynamoDB tables we can easily control access via @auth directives.
 Central to this is using the owner auth to only allow for fields matching the user name. This looks like:
 
+```graphql
 type PublicGameTemplate @model
 @auth(
   rules: [
@@ -227,6 +231,7 @@ type PrivateGameTemplate @model
     { allow: owner, provider: userPools }
   ]
 )
+```
 Note: the allow: owner is not available for IAM
 
 Pros:
