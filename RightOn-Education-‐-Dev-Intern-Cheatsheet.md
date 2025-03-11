@@ -20,5 +20,23 @@
 
 1. AI Tool research and test implementation - this will rotate during all-hands meetings 
 
+Some options:
+- Aider (Terminal):
+https://aider.chat/
+
+- Cursor (IDE):
+https://www.cursor.com/
+
+- Windsurf (IDE):
+https://codeium.com/windsurf
+
+- Github Copilot (Paired Programming):
+https://github.com/features/copilot
+
+- CodeRabbit (AI Code Reviews):
+https://www.coderabbit.ai/
+
+- Anything else that you'd like to try
+
 ### Github Issues Page:
 You can find the github issue for your task [here](https://github.com/rightoneducation/righton-app/issues)
