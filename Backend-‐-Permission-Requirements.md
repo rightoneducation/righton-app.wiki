@@ -2,5 +2,5 @@ UserCleaner
 - USER_POOL_ID environment variable
 - mobile lambda - Cognito - AdminDeleteUser 
 
-BackendUploadAndGreat
-- authuserGroupRole - S3
+signUpConfirmAndBuildBackendUser
+- authuserGroupRole - S3 PutObject
