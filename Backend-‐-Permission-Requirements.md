@@ -6,3 +6,4 @@ UserCleaner
 
 signUpConfirmAndBuildBackendUser
 - authuserGroupRole - S3 PutObject
+- mobile-auth, mobile-unauth, mobile-authIdp - S3 PutObject
