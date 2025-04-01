@@ -69,7 +69,9 @@ For most cases, you'll be working on `dev`. You can confirm this by running `amp
 
 ### Backend Architecture - Caution:
 
-Firstly, when we are pushing to `amplify` we need to make sure we are working with more caution than with the rest of the code base. While github is terrific at backups, Amplify and AWS have very little in the way of backups and you can definitely overwrite things without realizing it. Therefore, before running any amplify CLI commands, make sure you're really sure what is going to happen.
+Firstly, when we are pushing to `amplify` we need to make sure we are working with a higher amount of caution than we might normally work with. While github is terrific at backups, Amplify and AWS have very little in the way of backups and you can definitely overwrite things without realizing it. Therefore, before running any amplify CLI commands, make sure you're really sure what is going to happen.
+
+If you're note sure - just ping me and we can do it together!
 
 ### Backend Architecture - Use:
 
