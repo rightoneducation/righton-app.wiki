@@ -67,13 +67,17 @@ As we have different development and production branches in our github repo, so 
 
 For most cases, you'll be working on `dev`. You can confirm this by running `amplify env list` in `networking` and noting the asterisk beside dev.
 
-### Backend Architecture - Use:
+### Backend Architecture - Caution:
 
 Firstly, when we are pushing to `amplify` we need to make sure we are working with more caution than with the rest of the code base. While github is terrific at backups, Amplify and AWS have very little in the way of backups and you can definitely overwrite things without realizing it. Therefore, before running any amplify CLI commands, make sure you're really sure what is going to happen.
+
+### Backend Architecture - Use:
 
 With that in mind, you can start working on the backend. The most common kind of task will be editing or adding models (thus updating or creating DynamoDB tables). This is done via the `graphql.schema` file.
 
 Another task that you might be assigned is to create a nodejs Lmabda function. You can do this by running `amplify add function` in `networking` and then following the steps. 
+
+Once you have completed your task, you can run `amplify push` to deploy the changes to the cloud. You can think of amplify as running very similarly to git here, where we make sure we've checked out the dev environment, make our changes, and then push them up to the cloud.
 
 ### Backend - Ripple Effects:
 
