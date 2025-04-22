@@ -1,4 +1,4 @@
-Sign In/Sign Up:
+## Sign In/Sign Up:
 
 UserCleaner
 - USER_POOL_ID environment variable
@@ -8,3 +8,10 @@ UserCleaner
 signUpConfirmAndBuildBackendUser
 - authuserGroupRole - S3 PutObject
 - mobile-auth, mobile-authIdp - S3 PutObject
+
+## VTL resolvers auth function
+#end
+#end <- delete
+
+- updateQuestion - line 16 
+- addTeamToGameSession - line 21
