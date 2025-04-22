@@ -15,3 +15,6 @@ signUpConfirmAndBuildBackendUser
 
 - updateQuestion - line 16 
 - addTeamToGameSession - line 21
+- updateTeamAnswer - line 21
+- updateTeamMember
+- updateTeam
