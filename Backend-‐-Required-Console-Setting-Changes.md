@@ -57,7 +57,7 @@ Using service: Cognito, provided by: awscloudformation
 *  Which redirect signout URIs do you want to edit? 
 *  Do you want to add redirect signout URIs? No
 *  Select the OAuth flows enabled for this project. Authorization code grant
-*  Select the OAuth scopes enabled for this project. Email, OpenID, aws.cognito.signin.user.admin
+*  Select the OAuth scopes enabled for this project. Email, OpenID, Profile, aws.cognito.signin.user.admin
 *  Select the identity providers you want to configure for your user pool: Google
 *  Enter your Google Web Client ID for your OAuth flow: <GOOGLE CLIENT ID>
 *  Enter your Google Web Client Secret for your OAuth flow:  <GOOGLE CLIENT SECRET>
