@@ -18,3 +18,12 @@ signUpConfirmAndBuildBackendUser
 - updateTeamAnswer - line 21
 - updateTeamMember
 - updateTeam
+
+
+## Google Sign In Attribute Mapping
+Require mapping first_name and family_name so we can prepopulate those fields when user signs up w/ 
+federated identity.
+
+- Attribute mapping
+given_name -> given_name
+family_name -> family_name
