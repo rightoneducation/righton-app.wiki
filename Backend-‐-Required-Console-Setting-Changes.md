@@ -18,6 +18,7 @@ signUpConfirmAndBuildBackendUser
 - updateTeamAnswer - line 21
 - updateTeamMember
 - updateTeam
+- createTeam
 
 
 ## Google Sign In Attribute Mapping
