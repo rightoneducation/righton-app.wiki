@@ -1,13 +1,17 @@
 ## Sign In/Sign Up:
 
 UserCleaner
-- USER_POOL_ID environment variable
+- Env Variables: USER_POOL_ID
 - mobile lambda - Cognito - AdminDeleteUser 
 - mobile lambda - S3 - DeleteObject
 
 signUpConfirmAndBuildBackendUser
 - authuserGroupRole - S3 PutObject
 - mobile-auth, mobile-authIdp - S3 PutObject
+
+PreSignUp
+- Env Variables: API_MOBILE_GRAPHQLAPIENDPOINTOUTPUT, API_MOBILE_GRAPHQLAPIIDOUTPUT
+- Permissions: Allow: appsync:GraphQL
 
 ## VTL resolvers auth function
 #end
