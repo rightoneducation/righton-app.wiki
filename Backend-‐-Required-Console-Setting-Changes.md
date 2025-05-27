@@ -63,5 +63,6 @@ Using service: Cognito, provided by: awscloudformation
 *  Enter your Google Web Client ID for your OAuth flow: <GOOGLE CLIENT ID>
 *  Enter your Google Web Client Secret for your OAuth flow:  <GOOGLE CLIENT SECRET>
 *  Do you want to configure Lambda Triggers for Cognito? Yes
-*  Which triggers do you want to enable for Cognito Post Confirmation
-*  What functionality do you want to use for Post Confirmation Add User To Group
+*  Which triggers do you want to enable for Cognito? Post Confirmation, Pre-signup
+*  What functionality do you want to use for Post Confirmation? Add User To Group
+* What functionality do you want to use for Pre Sign-up? Create your own module
