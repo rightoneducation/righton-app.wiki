@@ -20,6 +20,10 @@ signUpConfirmAndBuildBackendUser
 - updateTeam
 - createTeam
 
+## App Client Attribute Permissions
+- Ensure read/write granted for all attributes
+- Ensure above permissions applied to both web clients
+
 
 ## Google Sign In Attribute Mapping
 Require mapping first_name and family_name so we can prepopulate those fields when user signs up w/ 
