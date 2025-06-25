@@ -74,3 +74,13 @@ Using service: Cognito, provided by: awscloudformation
 *  Which triggers do you want to enable for Cognito? Post Confirmation, Pre-signup
 *  What functionality do you want to use for Post Confirmation? Add User To Group
 * What functionality do you want to use for Pre Sign-up? Create your own module
+
+
+## Cognito Verification Code Email Settings:
+
+subject: Your RightOn! code
+body:
+<p> Your verification code is: </p>
+<h1> {####} </h1>
+<p>  We look forward to supporting you in the journey to transform mistakes and wrong answers into learning opportunities!  </p>
+<p> - Team RightOn! </p>
