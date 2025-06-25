@@ -80,7 +80,9 @@ Using service: Cognito, provided by: awscloudformation
 
 subject: Your RightOn! code
 body:
+```
 <p> Your verification code is: </p>
 <h1> {####} </h1>
 <p>  We look forward to supporting you in the journey to transform mistakes and wrong answers into learning opportunities!  </p>
 <p> - Team RightOn! </p>
+```
