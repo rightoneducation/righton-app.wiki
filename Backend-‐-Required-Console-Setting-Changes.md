@@ -78,7 +78,8 @@ Using service: Cognito, provided by: awscloudformation
 
 ## Cognito Verification Code Email Settings:
 
-subject: Your RightOn! code
+subject: `Your RightOn! code`
+
 body:
 ```
 <p> Your verification code is: </p>
