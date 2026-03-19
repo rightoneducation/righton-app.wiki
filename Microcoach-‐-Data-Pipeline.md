@@ -1,5 +1,3 @@
-# Microcoach Data Pipeline
-
 ## The Four Phases
 
 | Phase | Name | What Happens |
