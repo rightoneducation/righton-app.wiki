@@ -1,14 +1,14 @@
-## Getting Started
+### Getting Started
 - [[RightOn Onboarding Guide|RightOn-Onboarding-Guide]]
 - [[Dev Setup|RightOn-Central-Dev-Setup]]
 - [[Dev Intern Cheatsheet|RightOn-Education-‐-Dev-Intern-Cheatsheet]]
 - [[Learning Resources|Learning-resources]]
 
-## MicroCoach
+### MicroCoach
 - [[Data Pipeline Overview|Microcoach-‐-Data-Pipeline-Overview]]
 - [[Appendix: Prompts & Configs|Microcoach-‐-Appendix-‐-Prompts-and-Configs]]
 
-## Backend
+### Backend
 - [[Architectural Overview|Central-Backend-‐-Architectural-Overview]]
 - [[Authentication & Authorization|Backend-‐-Authentication-and-Authorization]]
 - [[GraphQL Subscriptions 101|GraphQL-Subscriptions-101]]
@@ -21,12 +21,12 @@
   - [[Equality Checks|Short-Answer-Response-‐-Equality-Checks]]
   - [[Trick Answer Validation|Trick-Answer-Input-Validation]]
 
-## Frontend
+### Frontend
 - [[Play App Architecture|Play-App---Architecture-Overview]]
 - [Host: Mobile Flow & States](Host-%7C-Mobile-Flow-and-States)
 - [[Host: Link Networking|RightOn-Host:-Link-Networking]]
 - [[React: State Management|React:-State-Management]]
 
-## Reference
+### Reference
 - [[API & Backend Cheat Sheet|Cheat-Sheet-‐-API-and-Backend-Overviews]]
 - [[Editing Sprint Date Ranges|Editing-date-ranges-for-sprints]]
