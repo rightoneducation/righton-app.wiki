@@ -1,20 +1,21 @@
 This document contains the full text of every LLM prompt and configuration file used in the MicroCoach pipeline. It is a reference copy — the source of truth is the Lambda source files in `api/amplify/backend/function/`.
 
----
-
 # Call 1 — Learning Science Lookup
 
-**Lambda:** `microcoachGetLearningScience`
-**Model:** N/A — this call queries the RightOn Knowledge Graph via GraphQL, not an LLM.
+| | |
+|---|---|
+| **Lambda** | `microcoachGetLearningScience` |
+| **Model** | N/A — queries the RightOn Knowledge Graph via GraphQL, not an LLM |
 
 No prompt. The function fetches structured data about a CCSS standard (prerequisites, downstream standards, learning components) and returns it as context for the other calls.
 
----
-
 # Call 2 — Misconception Analysis
 
-**Lambda:** `microcoachLLMAnalysis`
-**Model:** `gpt-5-mini`
+| | |
+|---|---|
+| **Lambda** | `microcoachLLMAnalysis` |
+| **Model** | `gpt-5-mini` |
+| **Called** | Once per session |
 
 ## System Prompt
 
@@ -206,12 +207,13 @@ Return JSON matching the schema.
 }
 ```
 
----
-
 # Call 3 — Activity Planning
 
-**Lambda:** `microcoachNextStepOption` (planning mode)
-**Model:** `gpt-4o-mini`
+| | |
+|---|---|
+| **Lambda** | `microcoachNextStepOption` (planning mode) |
+| **Model** | `gpt-4o-mini` |
+| **Called** | Once per session, covers all misconceptions |
 
 ## System Prompt
 
@@ -266,12 +268,13 @@ Return a JSON array with one entry per misconception, in the same order:
 Return only the JSON array, no explanation.
 ```
 
----
-
 # Call 4 — Activity Generation
 
-**Lambda:** `microcoachNextStepOption` (generation mode)
-**Model:** `gpt-5-mini`
+| | |
+|---|---|
+| **Lambda** | `microcoachNextStepOption` (generation mode) |
+| **Model** | `gpt-5-mini` |
+| **Called** | Twice per misconception — once for whole class, once for split class |
 
 ## System Prompt
 
@@ -552,17 +555,20 @@ Return JSON matching the schema.
 }
 ```
 
----
-
 # Call 5 — Activity Verification
 
-**Lambda:** `microcoachLLMVerify`
+| | |
+|---|---|
+| **Lambda** | `microcoachLLMVerify` |
+| **Called** | Once per activity — two checks run in parallel |
 
-This call runs two checks in parallel on every generated activity.
+> Two independent checks run on every generated activity: one evaluates pedagogical design, one checks math accuracy. Both must pass.
 
 ## 5a — Design Verification
 
-**Model:** `gpt-4o-mini`
+| | |
+|---|---|
+| **Model** | `gpt-4o-mini` |
 
 **System Prompt:**
 ```
@@ -622,7 +628,9 @@ Rules:
 
 ## 5b — Math Verification
 
-**Model:** `o3-mini`
+| | |
+|---|---|
+| **Model** | `o3-mini` |
 
 **System Prompt:**
 ```
