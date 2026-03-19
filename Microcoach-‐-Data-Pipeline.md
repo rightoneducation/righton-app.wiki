@@ -36,39 +36,10 @@ Three types of files feed the system:
 
 | File | Format | When |
 |------|--------|------|
-| PPQ Excel | `.xlsx` from Uncommon | Before Phase 3 |
+| PPQ Excel | `.xlsx` from Uncommon | During Data Ingest |
+| PPQ Word Document | `.docx` — teacher-facing PPQ with questions and answer explanations | During Data Ingest |
+| misconceptions.json | Generated from the PPQ Word document by Phase 1 | During Generation  |
 | POST_PPQ Excel | `.xlsx` from Uncommon | After the intervention activity |
-| PPQ Word Document | `.docx` — teacher-facing PPQ with questions and answer explanations | Phase 1 (ingest) |
-| misconceptions.json | Generated from the PPQ Word document by Phase 1 | Before Phase 3 |
-
----
-
-## The PPQ Excel File
-
-The Excel file comes in one format used by the district: **Assessment Matrix**.
-
-The parser reads each student's row and extracts:
-- Student name and external ID
-- Total score (as a fraction, e.g. 0.84)
-- Per-question responses (which answer they chose: A, B, C, D)
-- Confidence ratings per question (where available)
-
-### Confidence Ratings
-
-Some exports include a confidence column for each question. The confidence value represents how sure the student was of their answer, on a scale of 1–5.
-
-The letters map as follows:
-
-| Letter | Confidence |
-|--------|-----------|
-| A | 5 (very confident) |
-| B | 4 |
-| C | 3 |
-| D | 1 (not confident) |
-
-When a student selects two adjacent letters (e.g., "AB"), the system averages them (4.5). Non-adjacent pairs (e.g., "AC") are treated as missing.
-
-Confidence data is passed into the LLM analysis to help identify cases where students were *confidently wrong* — a strong signal for deep misconceptions.
 
 ---
 
@@ -84,31 +55,6 @@ Once uploaded, the database contains:
 - **Misconception** — initially loaded from `misconceptions.json`; enriched by the LLM in Phase 3
 
 ---
-
-## Developer Notes
-
-### We use Claude Code extensively to handle the parsing for these files
-
-### Parser Entry Point
-`api/src/seed/upload.ts` — `parseExcelFile()`
-
-### Assessment Matrix Format
-- Row 1: `"Assessment Matrix Report: {code}"`
-- Row 3: Class % correct per question
-- Row 6: Answer key
-- Row 7+: Student rows (name @ col 1, externalId @ col 2, totalScore @ col 5)
-- Response cells: the student's chosen answer (A–D), or empty if not answered
-- Empty response cells return `null` — they do NOT infer a score
-
-### Confidence Column Detection
-The parser detects interleaved confidence columns by checking for a blank column header immediately following a question column. If found, it switches to letter-based confidence parsing.
-
-### Student Matching (POST_PPQ)
-When uploading POST_PPQ data, the script tries to match students to existing DB records in two ways:
-1. By `externalId` (preferred — most reliable)
-2. By normalized name — "Last, First M." ↔ "First M. Last" (fallback)
-
-Students who appear in the POST_PPQ but have no matching DB record are skipped silently — they have no "before" baseline.
 
 # 03 — The LLM Pipeline
 
