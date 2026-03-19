@@ -44,11 +44,11 @@ Once uploaded, the database contains:
 
 ---
 
-# The LLM Pipeline
+# The Data Generation Pipeline
 
-The LLM pipeline begins after ingesting the data. It takes raw quiz data and produces named misconceptions, two teaching activities per misconception, and all instructional content. This runs once via `yarn generate` before the teacher opens the app.
+The generation pipeline begins after ingesting the data. It takes raw quiz data and produces named misconceptions, two teaching activities per misconception, and all instructional content. This runs once via `yarn generate` before the teacher opens the app.
 
-## The Five LLM Calls
+## The Five Generation Calls
 
 | Call | Name | Job |
 |------|------|-----|
