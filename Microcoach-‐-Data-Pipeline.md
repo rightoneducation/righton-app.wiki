@@ -1,8 +1,7 @@
 ## Contents
 
 - [The Four Phases](#the-four-phases)
-- [What We Use AI For](#what-we-use-ai-for)
-- [Data Ingestion](#data-ingestion)
+- [The Data Ingestion Pipeline](#data-ingestion)
   - [What Gets Ingested](#what-gets-ingested)
   - [What Happens After Ingestion](#what-happens-after-ingestion)
 - [The Data Generation Pipeline](#the-data-generation-pipeline)
