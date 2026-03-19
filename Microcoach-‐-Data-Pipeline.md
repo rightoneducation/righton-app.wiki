@@ -36,10 +36,10 @@ Three types of files feed the system:
 
 | File | Format | When |
 |------|--------|------|
-| PPQ Excel | `.xlsx` from Uncommon | During Data Ingest |
-| PPQ Word Document | `.docx` — teacher-facing PPQ with questions and answer explanations | During Data Ingest |
+| PPQ Excel | `.xlsx` containing student performance data from Uncommon | During Data Ingest |
+| PPQ Word Document | `.docx` containing the activity with questions and answer explanations from Uncommon | During Data Ingest |
 | misconceptions.json | Generated from the PPQ Word document by Phase 1 | During Generation  |
-| POST_PPQ Excel | `.xlsx` from Uncommon | After the intervention activity |
+| POST_PPQ Excel | `.xlsx` containing follow-up student performance data from Uncommon | After the intervention activity |
 
 ---
 
@@ -60,7 +60,7 @@ Once uploaded, the database contains:
 
 ## Overview
 
-The LLM pipeline is the heart of Phase 3. It takes raw quiz data and produces:
+The LLM pipeline begins after ingesting the data. It takes raw quiz data and produces:
 - Named misconceptions with evidence and explanations
 - Two teaching activities per misconception (whole class and split class)
 - Instructional steps, discussion questions, and worked examples
@@ -69,9 +69,9 @@ This all happens in a single script run (`yarn generate`) before the teacher ope
 
 ---
 
-## The Four LLM Calls
+## The Five LLM Calls
 
-There are four distinct AI calls, each with a specific job:
+There are five distinct AI calls, each with a specific job:
 
 ```
 Call 1: Learning Science Lookup     — What does the Knowledge Graph contain about this CCSS?
