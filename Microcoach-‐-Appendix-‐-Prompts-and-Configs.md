@@ -1,5 +1,25 @@
 This document contains the full text of every LLM prompt and configuration file used in the MicroCoach pipeline. It is a reference copy — the source of truth is the Lambda source files in `api/amplify/backend/function/`.
 
+## Contents
+
+- [Call 1 — Learning Science Lookup](#call-1--learning-science-lookup)
+- [Call 2 — Misconception Analysis](#call-2--misconception-analysis)
+  - [System Prompt](#system-prompt)
+  - [User Prompt](#user-prompt)
+  - [Configuration](#configuration-microcoachllmanalysissrcutilconfigjson)
+- [Call 3 — Activity Planning](#call-3--activity-planning)
+  - [System Prompt](#system-prompt-1)
+  - [User Prompt](#user-prompt-1)
+- [Call 4 — Activity Generation](#call-4--activity-generation)
+  - [System Prompt](#system-prompt-2)
+  - [User Prompt](#user-prompt-2)
+  - [Configuration](#configuration-microcoachNextStepOptionsrcutilconfigjson)
+- [Call 5 — Activity Verification](#call-5--activity-verification)
+  - [5a — Design Verification](#5a--design-verification)
+  - [5b — Math Verification](#5b--math-verification)
+
+---
+
 # Call 1 — Learning Science Lookup
 
 | | |
