@@ -11,7 +11,7 @@
   - [Call 4 — Activity Generation](#call-4--activity-generation)
   - [Call 5 — Design Principle Checks](#call-5--design-principle-checks)
   - [Structural Validation](#structural-validation)
-- [Running the Pipeline](#running-the-pipeline)
+- [Running the Full Pipeline](#running-the-pipeline)
 
 ---
 
