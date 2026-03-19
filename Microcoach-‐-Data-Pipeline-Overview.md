@@ -109,7 +109,7 @@ The main diagnostic call. Given the full classroom picture, the AI identifies th
 
 > **Confidence signal:** The most diagnostic input is `highConfWrongPct` — the percentage of high-confidence answers that were wrong. A student who is confidently wrong has a deep misconception, not a careless error.
 
-### Call 3 — [Activity Planning](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-3--activity-planning)
+### Call 3 — [Activity Planning](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-3--activity-planning) (ensures more diverse activities)
 
 Before generating activities, the AI sketches the *type* of activity it would suggest for each misconception in each format. Without this, the two activities per misconception can feel repetitive. The planning call ensures diversity by providing a structural hint to each generation call.
 
@@ -117,7 +117,7 @@ Before generating activities, the AI sketches the *type* of activity it would su
 **Input:** Misconception list + classroom context
 **Output:** One suggested structure per misconception per format (e.g., `"Guided practice with error analysis"`)
 
-### Call 4 — [Activity Generation](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-4--activity-generation) (ensures more diverse activities)
+### Call 4 — [Activity Generation](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-4--activity-generation)
 
 Writes a complete teaching activity for one misconception in one format.
 
