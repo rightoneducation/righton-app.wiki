@@ -1,7 +1,8 @@
 ## Contents
 
 - [The Four Phases](#the-four-phases)
-- [The Data Ingestion Pipeline](#data-ingestion)
+- [What We Use AI For](#what-we-use-ai-for)
+- [Data Ingestion](#data-ingestion)
   - [What Gets Ingested](#what-gets-ingested)
   - [What Happens After Ingestion](#what-happens-after-ingestion)
 - [The Data Generation Pipeline](#the-data-generation-pipeline)
@@ -11,7 +12,8 @@
   - [Call 4 — Activity Generation](#call-4--activity-generation)
   - [Call 5 — Design Principle Checks](#call-5--design-principle-checks)
   - [Structural Validation](#structural-validation)
-- [Running the Full Pipeline](#running-the-pipeline)
+- [The Post-Activity Pipeline](#the-post-activity-pipeline)
+- [Running the Pipeline](#running-the-pipeline)
 
 ---
 
@@ -151,6 +153,16 @@ After generation, a validation script checks every activity for:
 - 4–6 core activity steps, 2–3 setup steps, 2–3 discussion questions
 - 2–3 student groups with all students assigned exactly once
 - No hedging language ("often", "typically", "tend to") in misconception descriptions
+
+# The Post-Activity Pipeline
+
+After a teacher runs an intervention activity and students take the follow-up quiz, a POST_PPQ Excel file is exported from Uncommon and placed in the session's `post/` folder. Running `yarn post-analyze` then handles everything in two steps.
+
+**Step 1 — Ingest POST_PPQ data.** The script parses the Excel file, creates a POST_PPQ Assessment record, and uploads each student's responses. If a previous upload exists with empty response data (e.g. the file wasn't filled in correctly), it automatically deletes and re-uploads. Only students already in the class roster are matched — new students in the follow-up file are skipped since there is no baseline to compare against.
+
+**Step 2 — Compute improvement per misconception.** For each misconception, the script uses the activity student groupings from the Prepare tab as the "before" picture — specifically, all students in Groups A and B (everyone except the strongest group). It then checks each of those students' POST_PPQ scores against a 60% mastery threshold and classifies them as improved, still needing support, or newly surfaced. Only students who took both assessments are counted. The results — including class mastery before/after and student-level breakdowns — are saved back to the session and appear immediately on the Reflect tab.
+
+> For a detailed walkthrough of the improvement calculation with real example numbers, see the [Post-PPQ Improvement Calculation](../post-ppq-improvement-calculation.md) doc.
 
 ---
 
