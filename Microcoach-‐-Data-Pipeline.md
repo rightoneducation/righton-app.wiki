@@ -1,3 +1,21 @@
+## Contents
+
+- [The Four Phases](#the-four-phases)
+- [What We Use AI For](#what-we-use-ai-for)
+- [Data Ingestion](#data-ingestion)
+  - [What Gets Ingested](#what-gets-ingested)
+  - [What Happens After Ingestion](#what-happens-after-ingestion)
+- [The Data Generation Pipeline](#the-data-generation-pipeline)
+  - [Call 1 — Learning Science Lookup](#call-1--learning-science-lookup)
+  - [Call 2 — Misconception Analysis](#call-2--misconception-analysis)
+  - [Call 3 — Activity Planning](#call-3--activity-planning)
+  - [Call 4 — Activity Generation](#call-4--activity-generation)
+  - [Call 5 — Design Principle Checks](#call-5--design-principle-checks)
+  - [Structural Validation](#structural-validation)
+- [Running the Pipeline](#running-the-pipeline)
+
+---
+
 ## The Four Phases
 
 | Phase | Name | What Happens |
@@ -52,13 +70,13 @@ The generation pipeline begins after ingesting the data. It takes raw quiz data 
 
 | Call | Name | Job |
 |------|------|-----|
-| **1** | Learning Science Lookup | What does the Knowledge Graph contain about this CCSS standard? |
-| **2** | Misconception Analysis | What patterns do the quiz results show? |
-| **3** | Activity Planning | What types of activities should we create? |
-| **4** | Activity Generation | Write the actual activity (×2 per misconception) |
-| **5** | Activity Verification | Confirm the generated activities are valid |
+| **1** | [Learning Science Lookup](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-1--learning-science-lookup) | What does the Knowledge Graph contain about this CCSS standard? |
+| **2** | [Misconception Analysis](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-2--misconception-analysis) | What patterns do the quiz results show? |
+| **3** | [Activity Planning](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-3--activity-planning) | What types of activities should we create? |
+| **4** | [Activity Generation](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-4--activity-generation) | Write the actual activity (×2 per misconception) |
+| **5** | [Activity Verification](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-5--activity-verification) | Confirm the generated activities are valid |
 
-### Call 1 — Learning Science Lookup
+### Call 1 — [Learning Science Lookup](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-1--learning-science-lookup)
 
 For each CCSS standard in the session, fetches a structured summary of prerequisites and downstream dependencies from the Knowledge Graph. This gives the LLM context about what students need to already know and what they'll need this concept for in the future.
 
@@ -66,7 +84,7 @@ For each CCSS standard in the session, fetches a structured summary of prerequis
 **Input:** A CCSS code (e.g., `A.REI.3`)
 **Output:** The standard's description, prerequisite standards, and future-dependent standards
 
-### Call 2 — Misconception Analysis
+### Call 2 — [Misconception Analysis](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-2--misconception-analysis)
 
 The main diagnostic call. Given the full classroom picture, the AI identifies the specific misconceptions at play and describes each one in detail.
 
@@ -90,7 +108,7 @@ The main diagnostic call. Given the full classroom picture, the AI identifies th
 
 > **Confidence signal:** The most diagnostic input is `highConfWrongPct` — the percentage of high-confidence answers that were wrong. A student who is confidently wrong has a deep misconception, not a careless error.
 
-### Call 3 — Activity Planning
+### Call 3 — [Activity Planning](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-3--activity-planning)
 
 Before generating activities, the AI sketches the *type* of activity it would suggest for each misconception in each format. Without this, the two activities per misconception can feel repetitive. The planning call ensures diversity by providing a structural hint to each generation call.
 
@@ -98,7 +116,7 @@ Before generating activities, the AI sketches the *type* of activity it would su
 **Input:** Misconception list + classroom context
 **Output:** One suggested structure per misconception per format (e.g., `"Guided practice with error analysis"`)
 
-### Call 4 — Activity Generation
+### Call 4 — [Activity Generation](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-4--activity-generation)
 
 Writes a complete teaching activity for one misconception in one format.
 
@@ -118,7 +136,7 @@ Writes a complete teaching activity for one misconception in one format.
 
 > **Why incorrect examples come first:** Students learn more from analyzing their own error patterns than from being shown the right answer. The validation script enforces that exactly 3 incorrect examples are always present.
 
-### Call 5 — Design Principle Checks
+### Call 5 — [Design Principle Checks](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-5--activity-verification)
 
 A separate `microcoachLLMVerify` Lambda re-reads each activity and checks:
 - Does the activity actually target the stated misconception?
