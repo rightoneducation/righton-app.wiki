@@ -8,7 +8,7 @@
 - [The Data Generation Pipeline](#the-data-generation-pipeline)
   - [Call 1 — Learning Science Lookup](#call-1--learning-science-lookup)
   - [Call 2 — Misconception Analysis](#call-2--misconception-analysis)
-  - [Call 3 — Activity Planning](#call-3--activity-planning) (ensures more diverse activities)
+  - [Call 3 — Activity Planning](#call-3--activity-planning)
   - [Call 4 — Activity Generation](#call-4--activity-generation)
   - [Call 5 — Design Principle Checks](#call-5--design-principle-checks)
   - [Structural Validation](#structural-validation)
@@ -117,7 +117,7 @@ Before generating activities, the AI sketches the *type* of activity it would su
 **Input:** Misconception list + classroom context
 **Output:** One suggested structure per misconception per format (e.g., `"Guided practice with error analysis"`)
 
-### Call 4 — [Activity Generation](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-4--activity-generation)
+### Call 4 — [Activity Generation](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-4--activity-generation) (ensures more diverse activities)
 
 Writes a complete teaching activity for one misconception in one format.
 
