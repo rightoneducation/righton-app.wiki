@@ -8,7 +8,7 @@
 - [The Data Generation Pipeline](#the-data-generation-pipeline)
   - [Call 1 — Learning Science Lookup](#call-1--learning-science-lookup)
   - [Call 2 — Misconception Analysis](#call-2--misconception-analysis)
-  - [Call 3 — Activity Planning](#call-3--activity-planning)
+  - [Call 3 — Activity Planning](#call-3--activity-planning) (ensures more diverse activities)
   - [Call 4 — Activity Generation](#call-4--activity-generation)
   - [Call 5 — Design Principle Checks](#call-5--design-principle-checks)
   - [Structural Validation](#structural-validation)
