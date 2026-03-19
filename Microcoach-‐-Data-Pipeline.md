@@ -162,8 +162,6 @@ After a teacher runs an intervention activity and students take the follow-up qu
 
 **Step 2 — Compute improvement per misconception.** For each misconception, the script uses the activity student groupings from the Prepare tab as the "before" picture — specifically, all students in Groups A and B (everyone except the strongest group). It then checks each of those students' POST_PPQ scores against a 60% mastery threshold and classifies them as improved, still needing support, or newly surfaced. Only students who took both assessments are counted. The results — including class mastery before/after and student-level breakdowns — are saved back to the session and appear immediately on the Reflect tab.
 
-> For a detailed walkthrough of the improvement calculation with real example numbers, see the [Post-PPQ Improvement Calculation](../post-ppq-improvement-calculation.md) doc.
-
 ---
 
 # Running the Pipeline
