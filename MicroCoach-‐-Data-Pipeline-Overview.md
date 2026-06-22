@@ -76,6 +76,9 @@ The generation pipeline begins after ingesting the data. It takes raw quiz data 
 | **3** | [Activity Planning](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-3--activity-planning) | What types of activities should we create? |
 | **4** | [Activity Generation](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-4--activity-generation) | Write the actual activity (×2 per misconception) |
 | **5** | [Activity Verification](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-5--activity-verification) | Confirm the generated activities are valid |
+| **6** | [3rd Party Evaluation - Step 1](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-5--activity-verification) | Evaluate output for quality using 3rd party tool |
+| **7** | [3rd Party Evaluation - Step 2](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-5--activity-verification) | If quality fails, regenerate using output from 3rd party tool |
+
 
 ### Call 1 — [Learning Science Lookup](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-1--learning-science-lookup)
 
@@ -145,6 +148,10 @@ A separate `microcoachLLMVerify` Lambda re-reads each activity and checks:
 - Does it reference actual class data (PPQ results, response patterns)?
 - Are the worked examples mathematically valid?
 - Are the "incorrect" examples actually incorrect (not accidentally right)?
+
+### Call 6/7 - [3rd Party Evaluation/Regeneration]
+
+The content that is output from this data pipeline will be used by teachers and shown to students. As such, we want to ensure that the content and complexity of these outputs is aligned to the classroom setting that it will eventually reach. We use a 3rd party tool to run an evaluation of this text, which provides verbose output. If the quality metrics fail, we can use that verbose output as a rubric that we can pass to the LLM, which greatly simplifies the regeneration process. This two step process ensures that the output from this pipeline has been further vetted, and that we can regenerate explicitly against those 3rd party standards as required. 
 
 ## Structural Validation
 
