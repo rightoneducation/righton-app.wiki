@@ -11,6 +11,8 @@
   - [Call 3 — Activity Planning](#call-3--activity-planning)
   - [Call 4 — Activity Generation](#call-4--activity-generation)
   - [Call 5 — Design Principle Checks](#call-5--design-principle-checks)
+  - [Call 6 — Evaluate Outputs via 3rd Party Tool](#call-5--design-principle-checks)
+  - [Call 7 — Regenerate Outputs Based on Evaluation](#call-5--design-principle-checks)
   - [Structural Validation](#structural-validation)
 - [The Post-Activity Pipeline](#the-post-activity-pipeline)
 - [Running the Pipeline](#running-the-pipeline)
@@ -76,8 +78,8 @@ The generation pipeline begins after ingesting the data. It takes raw quiz data 
 | **3** | [Activity Planning](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-3--activity-planning) | What types of activities should we create? |
 | **4** | [Activity Generation](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-4--activity-generation) | Write the actual activity (×2 per misconception) |
 | **5** | [Activity Verification](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-5--activity-verification) | Confirm the generated activities are valid |
-| **6** | [3rd Party Evaluation - Step 1](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-5--activity-verification) | Evaluate output for quality using 3rd party tool |
-| **7** | [3rd Party Evaluation - Step 2](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-5--activity-verification) | If quality fails, regenerate using output from 3rd party tool |
+| **6** | [Evaluate Outputs via 3rd Party Tool](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-5--activity-verification) | Evaluate output for quality using 3rd party tool |
+| **7** | [Regenerate Outputs Based on Evaluation](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-5--activity-verification) | If quality fails, regenerate using output from 3rd party tool |
 
 
 ### Call 1 — [Learning Science Lookup](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-1--learning-science-lookup)
