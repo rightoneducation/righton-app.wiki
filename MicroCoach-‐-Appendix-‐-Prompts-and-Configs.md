@@ -25,7 +25,7 @@ This document contains the full text of every LLM prompt and configuration file 
 | | |
 |---|---|
 | **Lambda** | `microcoachGetLearningScience` |
-| **Model** | N/A — queries the RightOn Knowledge Graph via GraphQL, not an LLM |
+| **Model** | N/A — queries the 3rd party learning science database via GraphQL, not an LLM |
 
 No prompt. The function fetches structured data about a CCSS standard (prerequisites, downstream standards, learning components) and returns it as context for the other calls.
 
@@ -78,7 +78,7 @@ Always use Unicode. Never use LaTeX or caret/underscore ASCII notation. Specific
 - Absolute value: |x| (pipe characters, never abs(x))
 
 ## Learning Science Data
-[injected: prerequisite and downstream standard data from the Knowledge Graph]
+[injected: prerequisite and downstream standard data from the 3rd party learning science database]
 
 ## Classroom
 [injected: classroom name, grade, subject, cohort size, student list]
@@ -400,7 +400,7 @@ The following are real next step lessons used in similar classrooms. Study their
 and problem design — your output should match this level of quality.
 [injected: formatted examples from database]
 
-[If Knowledge Graph data available:]
+[If learning science data available:]
 [injected: prerequisite and downstream standards context]
 
 ## Misconception to Address
@@ -427,7 +427,7 @@ Generate ONE classroom-ready next step activity that directly addresses the cogn
 
 The activity MUST:
 - Target the **specific** cognitive error pattern identified in the misconception
-- Connect to the prerequisite knowledge gaps and downstream standards from the knowledge graph
+- Connect to the prerequisite knowledge gaps and downstream standards from the learning science database
 - Use format: **"[whole_class or split_class]"** — do not use any other format
 - Be completable in <= 30 minutes (target: 30 minutes)
 
