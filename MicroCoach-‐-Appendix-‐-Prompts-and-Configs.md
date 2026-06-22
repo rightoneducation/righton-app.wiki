@@ -18,7 +18,7 @@ This document contains the full text of every LLM prompt and configuration file 
   - [5a — Design Verification](#5a--design-verification)
   - [5b — Math Verification](#5b--math-verification)
 - [Call 6 - Evaluate Outputs via 3rd Party Tool](#call-6--evaluate-outputs-via-3rd-party-tool)
-- [Call 7 — Regenerate Outputs Based on Evaluation](#call-7--regenerate-outputs-based-on-evaluation)
+- [Call 7 — Regenerate Outputs Based on Evaluation](#call-7---regenerate-outputs-based-on-evaluation)
   - [System Prompt](#system-prompt-3)
   - [User Prompt](#user-prompt-3)
 
