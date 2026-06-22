@@ -78,7 +78,7 @@ The generation pipeline begins after ingesting the data. It takes raw quiz data 
 | **3** | [Activity Planning](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-3--activity-planning) | What types of activities should we create? |
 | **4** | [Activity Generation](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-4--activity-generation) | Write the actual activity (×2 per misconception) |
 | **5** | [Activity Verification](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-5--activity-verification) | Confirm the generated activities are valid |
-| **6** | [Evaluate Outputs via 3rd Party Tool](https://github.com/rightoneducation/righton-app/wiki/MicroCoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-7---regenerate-outputs-based-on-evaluation:~:text=Call%206%20%2D%20Evaluate%20Outputs%20via%203rd%20Party%20Tool) | Evaluate output for quality using 3rd party tool |
+| **6** | [Evaluate Outputs via 3rd Party Tool](https://github.com/rightoneducation/righton-app/wiki/MicroCoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-6--evaluate-outputs-via-3rd-party-tool) | Evaluate output for quality using 3rd party tool |
 | **7** | [Regenerate Outputs Based on Evaluation](https://github.com/rightoneducation/righton-app/wiki/MicroCoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-7---regenerate-outputs-based-on-evaluation:~:text=Call%207%20%E2%80%94%20Regenerate%20Outputs%20Based%20on%20Evaluation) | If quality fails, regenerate using output from 3rd party tool |
 
 
@@ -151,7 +151,7 @@ A separate `microcoachLLMVerify` Lambda re-reads each activity and checks:
 - Are the worked examples mathematically valid?
 - Are the "incorrect" examples actually incorrect (not accidentally right)?
 
-### Call 6/7 - [3rd Party Evaluation](https://github.com/rightoneducation/righton-app/wiki/MicroCoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-7---regenerate-outputs-based-on-evaluation:~:text=Call%206%20%2D%20Evaluate%20Outputs%20via%203rd%20Party%20Tool)/[Regeneration](https://github.com/rightoneducation/righton-app/wiki/MicroCoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-7---regenerate-outputs-based-on-evaluation:~:text=Call%207%20%E2%80%94%20Regenerate%20Outputs%20Based%20on%20Evaluation)
+### Call 6/7 - [3rd Party Evaluation](https://github.com/rightoneducation/righton-app/wiki/MicroCoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-6--evaluate-outputs-via-3rd-party-tool)/[Regeneration](https://github.com/rightoneducation/righton-app/wiki/MicroCoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-7---regenerate-outputs-based-on-evaluation:~:text=Call%207%20%E2%80%94%20Regenerate%20Outputs%20Based%20on%20Evaluation)
 
 The content that is output from this data pipeline will be used by teachers and shown to students. As such, we want to ensure that the content and complexity of these outputs is aligned to the classroom setting that it will eventually reach. We use a 3rd party tool to run an evaluation of this text, which provides verbose output. If the quality metrics fail, we can use that verbose output as a rubric that we can pass to the LLM, which greatly simplifies the regeneration process. This two step process ensures that the output from this pipeline has been further vetted, and that we can regenerate explicitly against those 3rd party standards as required. 
 
