@@ -71,7 +71,7 @@ The generation pipeline begins after ingesting the data. It takes raw quiz data 
 
 | Call | Name | Job |
 |------|------|-----|
-| **1** | [Learning Science Lookup](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-1--learning-science-lookup) | What does the Knowledge Graph contain about this CCSS standard? |
+| **1** | [Learning Science Lookup](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-1--learning-science-lookup) | What does the 3rd party learning science database contain about this CCSS standard? |
 | **2** | [Misconception Analysis](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-2--misconception-analysis) | What patterns do the quiz results show? |
 | **3** | [Activity Planning](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-3--activity-planning) | What types of activities should we create? |
 | **4** | [Activity Generation](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-4--activity-generation) | Write the actual activity (×2 per misconception) |
@@ -79,7 +79,7 @@ The generation pipeline begins after ingesting the data. It takes raw quiz data 
 
 ### Call 1 — [Learning Science Lookup](https://github.com/rightoneducation/righton-app/wiki/Microcoach-%E2%80%90-Appendix-%E2%80%90-Prompts-and-Configs#call-1--learning-science-lookup)
 
-For each CCSS standard in the session, fetches a structured summary of prerequisites and downstream dependencies from the Knowledge Graph. This gives the LLM context about what students need to already know and what they'll need this concept for in the future.
+For each CCSS standard in the session, fetches a structured summary of prerequisites and downstream dependencies from the 3rd party learning science database. This gives the LLM context about what students need to already know and what they'll need this concept for in the future.
 
 **Called:** Once per unique standard, in parallel.
 **Input:** A CCSS code (e.g., `A.REI.3`)
