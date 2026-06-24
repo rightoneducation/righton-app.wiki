@@ -22,7 +22,7 @@
 
 # Introduction
 
-This wiki article describes the MicroCoach data pipeline, which transforms classroom assessment data (Power Practice Quiz results and associated materials) into structured insights about student misconceptions and generates targeted instructional activities. The system also supports post-intervention analysis by comparing pre- and post-quiz performance to estimate learning impact. The goal of the pipeline is to provide teachers with actionable, data-driven support for addressing specific learning gaps at scale.
+This wiki article describes the MicroCoach data pipeline, which transforms classroom assessment data - Power Practice Quiz (PPQ hereafter) results and associated materials - into structured insights about student misconceptions and generates targeted instructional activities. The system also supports post-intervention analysis by comparing pre- and post-quiz performance to estimate learning impact. The goal of the pipeline is to provide teachers with actionable, data-driven support for addressing specific learning gaps at scale.
 
 ## The Four Phases
 
@@ -50,8 +50,8 @@ Phases 1–3 happen before the teacher sees anything. Phase 4 happens after the 
 
 | File | Format | When |
 |------|--------|------|
-| PPQ Excel | `.xlsx` containing student performance data from Uncommon | During Data Ingest |
-| PPQ Word Document | `.docx` containing the activity with questions and answer explanations from Uncommon | During Data Ingest |
+| PPQ Excel | `.xlsx` containing a structured summary of student responses per question, including correctness, selection patterns, and self-reported confidence levels (where available) | During Data Ingest |
+| PPQ Word Document | `.docx` acting as a structured exemplar containing multiple-choice questions, correct answers, step-by-step solutions for correct responses, and distractor options with explanations | During Data Ingest |
 | misconceptions.json | Generated from the PPQ Word document by Phase 1 | During Generation |
 | POST_PPQ Excel | `.xlsx` containing follow-up student performance data from Uncommon | After the intervention activity |
 
