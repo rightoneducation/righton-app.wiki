@@ -1,5 +1,6 @@
 ## Contents
 
+- [Introduction](#introduction)
 - [The Four Phases](#the-four-phases)
 - [What We Use AI For](#what-we-use-ai-for)
 - [Data Ingestion](#data-ingestion)
@@ -18,6 +19,10 @@
 - [Running the Pipeline](#running-the-pipeline)
 
 ---
+
+## Introduction
+
+This wiki article describes the MicroCoach data pipeline, which transforms classroom assessment data (Power Practice Quiz results and associated materials) into structured insights about student misconceptions and generates targeted instructional activities. The system also supports post-intervention analysis by comparing pre- and post-quiz performance to estimate learning impact. The goal of the pipeline is to provide teachers with actionable, data-driven support for addressing specific learning gaps at scale.
 
 ## The Four Phases
 
