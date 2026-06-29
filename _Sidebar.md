@@ -22,8 +22,8 @@
   - [[Trick Answer Validation|Trick-Answer-Input-Validation]]
 
 ### API
-- [Subscription Resilience - Summary|Subscription-Resilience]
-- [Subscription Resilience - Technical Appendix|Subscription-Resilience---Appendix]
+- [[Subscription Resilience - Summary|Subscription-Resilience]]
+- [[Subscription Resilience - Technical Appendix|Subscription-Resilience---Appendix]]
 
 ### Frontend
 - [[Play App Architecture|Play-App---Architecture-Overview]]
