@@ -1,5 +1,3 @@
-# Subscription Resilience — Appendix
-
 *Technical companion to **Subscription Resilience**. Covers the connection lifecycle, the catch-up mechanism, the scoring model, and the specific code changes. Primary file: `play/src/hooks/useFetchAndSubscribeGameSession.tsx`, with a small supporting query in `networking` and the rejoin fix in `play/src/containers/PregameContainer.tsx`.*
 
 ---
