@@ -1,5 +1,3 @@
-# Subscription Resilience
-
 *A summary of the connection problems in the student game, what caused them, and what we did about them. For the engineering detail and code, see **Subscription Resilience — Appendix**.*
 
 ---
