@@ -21,6 +21,10 @@
   - [[Equality Checks|Short-Answer-Response-‐-Equality-Checks]]
   - [[Trick Answer Validation|Trick-Answer-Input-Validation]]
 
+### API
+- [Subscription Resilience - Summary|Subscription-Resilience]
+- [Subscription Resilience - Technical Appendix|Subscription-Resilience---Appendix]
+
 ### Frontend
 - [[Play App Architecture|Play-App---Architecture-Overview]]
 - [Host: Mobile Flow & States](Host-%7C-Mobile-Flow-and-States)
