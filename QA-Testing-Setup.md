@@ -8,7 +8,7 @@ We have recently made changes to the way we handle localStorage and subscription
 If you try to do this now, you will find that each tab reattaches to the first player that joined the game on the device, leading to multiple issues with scoring etc. 
 
 ## Recommended Approach (Browser Profiles):
-While is is always possible to test using multiple devices or multiple browsers on the same device, this isn't the most efficient solution. Instead, we can set up browser profiles to provide dedicated, isolated sessions that we can run simulataneously on a single device. You can set up a few profiles easily and without having to create accounts, and then open up a separate window each user to join with. 
+While it is always possible to test using multiple devices or multiple browsers on the same device, this isn't the most efficient solution. Instead, we can set up browser profiles to provide dedicated, isolated sessions that we can run simulataneously on a single device. You can set up a few profiles easily and without having to create accounts, and then open up a separate window each user to join with. 
 
 ## Step-By-Step Guide:
 I've created a Loom video that you can access here that walks you through the whole proces. 
