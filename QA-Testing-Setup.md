@@ -13,6 +13,7 @@ While is is always possible to test using multiple devices or multiple browsers 
 ## Step-By-Step Guide:
 I've created a Loom video that you can access here that walks you through the whole proces. 
 
+https://www.loom.com/share/b57142ddc08a43b2b19fdfabc033f02e
 
 
 I've also produced a step-by-step guide (for Chrome) that shows you the steps, below:
