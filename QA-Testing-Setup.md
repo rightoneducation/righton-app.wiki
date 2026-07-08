@@ -1,4 +1,4 @@
-Date: 07-07-2026
+Date: 07-08-2026
 
 This is a quick guide to set up multiple RightOn sessions (usually play) for testing on one device. 
 
