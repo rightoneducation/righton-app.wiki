@@ -123,3 +123,39 @@ In short: meaningful, targeted improvements for the next sessions — plus the i
 3. **Iterate** — use what the monitoring shows to prioritize any follow-up hardening.
 
 *For the technical implementation — the connection lifecycle, the catch-up mechanism, the scoring model, and the specific code changes — see **Subscription Resilience — Appendix**.*
+
+---
+
+## Follow-up: The Same Problem on the Teacher's Side (July 2026)
+
+Three weeks after the student-side work shipped, the same root cause resurfaced — this time on the **host** (teacher) app.
+
+### What was reported
+
+During a real classroom session on July 15 (bug #2577), five students joined a game and all five played normally — but **the teacher's lobby showed only three of them.** The teacher had no way to confirm everyone was in before starting the game.
+
+### What we found
+
+Following the same evidence-first approach (PostHog event timelines cross-checked against the database records), we confirmed:
+
+- All five students' teams were **written to the backend correctly**, seconds apart. The loss was entirely on the host's receiving end: two of the five "a team joined" messages **never arrived** over the host's live connection.
+- The host's roster is built by **appending each arriving message to a local list**. There was no catch-up of any kind — so a message lost during a brief connection gap meant that student stayed invisible to the teacher **for the rest of the session**.
+- A second session that same afternoon had the *same* missed message — but nobody noticed, because the teacher happened to remove an abandoned team, and that removal's code path **re-fetches the full roster from the server as a side effect**. That accidental re-fetch recovered the missed student. In other words: production itself demonstrated that "re-fetch the truth" repairs this exact failure.
+- The host app had **none of the student-side resilience work**: no catch-up, no reconnection handling, and no connection observability at all — the same "flying blind" state the student app was in before June. It also had a dormant cleanup bug: the code that closes the host's live connections on exit had never actually worked (a promise-vs-value mix-up), silently leaking connections.
+
+The core lesson from the student work applied unchanged: **a connection that dies silently, plus no catch-up, equals permanent invisible loss.** Only the victim was different — this time it was the teacher's roster instead of a student's screen.
+
+### What we did
+
+The same guiding principle — *the live connection is an optimization; the database is the source of truth* — applied to the host:
+
+1. **Observability first, again.** The host now reports connection state changes, tab visibility, and every roster catch-up to our analytics. Host-side drops are no longer invisible.
+2. **Roster catch-up.** During the lobby, the host now **re-fetches the authoritative roster** whenever the connection is in doubt — when the teacher's device returns to the foreground, when the network comes back, and on a quiet 15-second background check. A student whose join message was lost now appears within seconds instead of never. The re-fetch **replaces** the local list (the server is authoritative for removals too), and it's careful about races — a join arriving mid-refetch can't be dropped, and nothing re-renders or emits analytics unless the roster actually changed.
+3. **Self-correcting message handlers.** The handlers that apply incoming messages were hardened: a duplicate "team joined" message can't double-add a student; a "team updated" message for a team the host never saw now adds the team instead of silently corrupting the list; and a teacher's removal is durable — a recovered-then-removed team stays removed.
+4. **Fixed the connection leak.** The host now genuinely closes its live connections on teardown.
+
+### Scope and what remains
+
+This work is deliberately **scoped to the lobby**, where the bug lives and where the roster is settled before the game starts. Two things are documented follow-ups rather than shipped: applying the same catch-up to **mid-game** host data (answer and score messages share the same theoretical exposure), and **self-managed reconnection** for the host's connections, matching what the student app already does.
+
+Verification followed the same standard as the student work: the exact production failure was reproduced against the live backend (a team written to the database with its join message deliberately suppressed) and confirmed to appear in the host lobby within one catch-up cycle — plus regression tests around the reconcile, the handlers, and the teardown fix.
