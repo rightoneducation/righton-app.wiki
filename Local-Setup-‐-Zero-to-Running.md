@@ -16,9 +16,9 @@ Goal: from a blank laptop to `central_v2`, `host_v2`, `play`, and `microcoach_v2
 
 Flow: teacher finds a game in **central** → launches it → **host** creates a GameSession with a 4-digit code → students join in **play** → host and play stay in sync over GraphQL subscriptions.
 
-**microcoach_v2** is separate. It's a standalone teacher-coaching app (AI-generated micro-coaching from classroom data) on its **own** Amplify backend. It does not share the core backend and is not part of the root yarn workspace.
+**networking** is a shared local library. It holds the API clients, GraphQL models, and shared types used by central/host/play. `play` and `host_v2` compile it before they start (their `start` script runs `yarn --cwd ../networking build` first), so you rarely build it by hand — but if you change a file in `networking/`, you must rebuild it for the apps to pick the change up.
 
-**networking** is a shared local library, not an app. It holds the API clients, GraphQL models, and shared types used by central/host/play. `play` and `host_v2` compile it before they start (their `start` script runs `yarn --cwd ../networking build` first), so you rarely build it by hand — but if you change a file in `networking/`, you must rebuild it for the apps to pick the change up.
+**microcoach_v2** is separate. It's a standalone teacher-coaching app (AI-generated micro-coaching from classroom data) on its **own** Amplify backend. It does not share the core backend and is not part of the root yarn workspace.
 
 ---
 
