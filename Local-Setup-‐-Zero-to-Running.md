@@ -24,26 +24,59 @@ Flow: teacher finds a game in **central** → launches it → **host** creates a
 
 ## Part 2 — Prerequisites (once per laptop)
 
-1. **Xcode command line tools** (gives you git):
+Do the section for your OS, then continue to Part 3. Everything after Part 2 is identical on both.
+
+### macOS
+
+1. **Homebrew** — paste the install command from https://brew.sh into the terminal. When it finishes it prints two `echo ... >> ~/.zprofile` lines — run them, then reopen the terminal.
+   (It may pull in Apple's Command Line Tools, ~1GB. That's just the compilers, not the full Xcode app.)
+2. **Git**:
    ```
-   xcode-select --install
+   brew install git
+   git --version
    ```
-2. **Homebrew** — https://brew.sh
-3. **nvm**, then Node **22.14.0** (the version pinned in `.nvmrc`):
+3. **nvm** (Node version manager):
    ```
    brew install nvm
    ```
-   Follow the `brew info nvm` instructions to add nvm to your `~/.zshrc`, restart the terminal, then:
+   Then run `brew info nvm` and add the two lines it shows to your `~/.zshrc`. Reopen the terminal and confirm `nvm --version` prints something.
+4. **Node 22.14.0** (the version pinned in `.nvmrc`):
    ```
    nvm install 22.14.0
    nvm alias default 22.14.0
+   node -v          # must print v22.14.0
    ```
+5. **Yarn 1.22.22** (Yarn Classic — *not* Yarn 2+):
+   ```
+   npm install -g yarn@1.22.22
+   yarn --version   # must print 1.22.22
+   ```
+
+### Windows
+
+1. **Git for Windows** — https://git-scm.com/download/win. Accept the defaults; this also installs **Git Bash**.
+   **Use Git Bash as your terminal for everything below**, not CMD or PowerShell. The repo's scripts assume a Unix-style shell.
+2. Tell git to leave line endings alone (some files in the repo are intentionally CRLF):
+   ```
+   git config --global core.autocrlf false
+   ```
+3. **nvm-windows** — download `nvm-setup.exe` from https://github.com/coreybutler/nvm-windows/releases and run it. Then reopen Git Bash:
+   ```
+   nvm install 22.14.0
+   nvm use 22.14.0
+   node -v          # must print v22.14.0
+   ```
+   Note: nvm-windows does **not** read `.nvmrc`, so pass the version explicitly (`nvm use 22.14.0`) wherever this guide says `nvm use`.
 4. **Yarn 1.22.22** (Yarn Classic — *not* Yarn 2+):
    ```
    npm install -g yarn@1.22.22
    yarn --version   # must print 1.22.22
    ```
-5. Ask Drew for: a GitHub invite to `rightoneducation`, and the config files listed in Step 3 below.
+5. Clone the repo (Part 3) to a **short path on C:** such as `C:\dev\righton-app`. Deep paths hit the Windows 260-character path limit during `yarn install`.
+
+### Both
+
+Ask Drew for: a GitHub invite to `rightoneducation`, and the config files listed in Step 3 below.
 
 ---
 
@@ -99,7 +132,9 @@ cd ..
 
 ## Part 4 — Run them
 
-All four are Create React App and default to port **3000**, so give each its own port. One terminal tab per app, `nvm use` in each.
+All four are Create React App and default to port **3000**, so give each its own port. One terminal tab per app, with the right Node version active in each.
+
+*Windows: run these in **Git Bash** — the `PORT=3000 yarn start` syntax below works there. In PowerShell or CMD it does not.*
 
 ```
 # central_v2
