@@ -1,5 +1,6 @@
 ### Getting Started
 - [[RightOn Onboarding Guide|RightOn-Onboarding-Guide]]
+- [[Local Setup: Zero to Running|Local-Setup-‐-Zero-to-Running]]
 - [[Dev Setup|RightOn-Central-Dev-Setup]]
 - [[Dev Intern Cheatsheet|RightOn-Education-‐-Dev-Intern-Cheatsheet]]
 - [[Learning Resources|Learning-resources]]
@@ -27,6 +28,7 @@
 
 ### Frontend
 - [[Play App Architecture|Play-App---Architecture-Overview]]
+- [[Testing: Multiple Players|Testing-the-Play-App-with-Multiple-Players]]
 - [Host: Mobile Flow & States](Host-%7C-Mobile-Flow-and-States)
 - [[Host: Link Networking|RightOn-Host:-Link-Networking]]
 - [[React: State Management|React:-State-Management]]
