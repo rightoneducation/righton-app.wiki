@@ -97,15 +97,16 @@ nvm use
 
 ### Step 3 — Get the config files
 
-These are **gitignored secrets** — ask Drew for them and drop them in place exactly:
+These are **gitignored, generated files** — ask Drew for the `righton-config.zip`. It mirrors the repo's folder structure, so you can drag its folders onto your clone and choose Merge:
 
 | File | Goes in |
 |---|---|
 | `aws-exports.js` | `networking/src/` |
-| `aws-exports.js` | `play/src/` |
-| `aws-exports.js` | `host_v2/src/` |
 | `aws-exports.js` (microcoach's own) | `microcoach_v2/src/` |
-| `.env.local` | `play/` and `host_v2/` (PostHog keys — optional, app runs without) |
+| `aws-exports.js` (microcoach's own) | `microcoach_v2/src/api/` |
+| `.env.local` | `play/` and `host_v2/` (PostHog keys — optional, apps run without) |
+
+`central_v2`, `host_v2` and `play` don't need their own `aws-exports.js` — all three read backend config through the shared `networking` package, so `networking/src/aws-exports.js` covers them. `microcoach_v2` is on its own backend and needs both of its files (they differ — don't swap them).
 
 `networking/src/aws-exports.example.js` shows the shape of the file.
 
