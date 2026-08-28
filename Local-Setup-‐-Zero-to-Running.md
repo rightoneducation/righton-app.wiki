@@ -1,5 +1,3 @@
-# Local Setup — Zero to Running
-
 Goal: from a blank laptop to `central_v2`, `host_v2`, `play`, and `microcoach_v2` running on localhost.
 
 ---
@@ -22,7 +20,7 @@ Flow: teacher finds a game in **central** → launches it → **host** creates a
 
 ---
 
-## Part 2 — Prerequisites (once per laptop)
+## Part 2 — Prerequisites:
 
 Do the section for your OS, then continue to Part 3. Everything after Part 2 is identical on both.
 
