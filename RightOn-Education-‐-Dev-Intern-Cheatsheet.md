@@ -13,7 +13,7 @@
 ### Every Two Weeks:
 
 1. **Monday** - Every two weeks we have an all-hands meeting
-2. **Preceding Friday** - on the Friday before an all-hands meeting, update the [2025 Weekly Team Updates](https://docs.google.com/document/d/1TMErmjWTKmWJaP-Bjr_pLMWphzHzQsyWIZuXLSnsgAo/edit?usp=sharing) doc
+2. **Preceding Friday** - on the Friday before an all-hands meeting, update the [Weekly Team Updates](https://docs.google.com/document/d/1TMErmjWTKmWJaP-Bjr_pLMWphzHzQsyWIZuXLSnsgAo/edit?usp=sharing) doc
 
 ### Github Issues Page:
 You can find the github issue for your task [here](https://github.com/rightoneducation/righton-app/issues)
